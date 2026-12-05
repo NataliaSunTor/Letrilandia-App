@@ -2,7 +2,18 @@ import React from "react";
 import BigButton from "../ui/BigButton.jsx";
 import { BLOCKS, N_LEVELS } from "../data/index.js";
 
-export default function Home({ onStart, onGallery, stars, getBlockDone }) {
+export default function Home({
+  onStart,
+  onGallery,
+  onStats,
+  onReview,
+  stars,
+  getBlockDone,
+  profiles,
+  activeProfile,
+  onSelectProfile,
+  onCreateProfile,
+}) {
   return (
     <div className="min-h-screen bg-gradient-to-b from-sky-100 to-purple-100 p-6">
       <div className="max-w-md mx-auto">
@@ -12,9 +23,37 @@ export default function Home({ onStart, onGallery, stars, getBlockDone }) {
         <p className="text-center text-gray-500 font-bold mb-1">
           ¡{N_LEVELS} niveles por letra!
         </p>
-        <div className="text-center mb-4 text-yellow-500 text-xl font-black">
+        <div className="text-center mb-3 text-yellow-500 text-xl font-black">
           ⭐ {stars}
         </div>
+
+        {/* Selector de perfil (multi-perfil #17) */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
+          {profiles.map((p) => (
+            <BigButton
+              key={p.id}
+              onClick={() => onSelectProfile(p)}
+              className={
+                "px-3 py-1 text-sm shadow " +
+                (p.id === activeProfile.id
+                  ? "bg-purple-600 text-white"
+                  : "bg-white text-purple-700")
+              }
+            >
+              👤 {p.name}
+            </BigButton>
+          ))}
+          <BigButton
+            onClick={() => {
+              const name = window.prompt("Nombre del nuevo perfil:");
+              if (name && name.trim()) onCreateProfile(name.trim());
+            }}
+            className="px-3 py-1 text-sm bg-white shadow text-gray-600"
+          >
+            ➕
+          </BigButton>
+        </div>
+
         <div className="space-y-3">
           {BLOCKS.map((b) => {
             const done = getBlockDone(b.id);
@@ -53,6 +92,22 @@ export default function Home({ onStart, onGallery, stars, getBlockDone }) {
         >
           🖼️ Ver todas las palabras
         </BigButton>
+        <div className="flex gap-3 mt-3">
+          {onReview && (
+            <BigButton
+              onClick={onReview}
+              className="flex-1 p-3 bg-cyan-500 shadow text-white flex items-center justify-center gap-2"
+            >
+              🎲 Repaso global
+            </BigButton>
+          )}
+          <BigButton
+            onClick={onStats}
+            className="flex-1 p-3 bg-white shadow text-purple-700 flex items-center justify-center gap-2"
+          >
+            📊 Para adultos
+          </BigButton>
+        </div>
       </div>
     </div>
   );

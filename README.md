@@ -3,18 +3,37 @@ App basada en el formato de aprendizaje de Letrilandia para niños de 5-6 años 
 
 App interactiva para aprender a leer con el método **Letrilandia** (el país de las letras): oír, leer, escribir y leer en voz alta, poco a poco.
 
-## Estado del proyecto
+## Roadmap por fases
 
-- **Fase 0 ✅**: rama `develop`, ESLint + Prettier, CI en PRs (`ci.yml`), deploy a Pages (`deploy.yml`)
-- **Fase 1 ✅**: datos separados en `src/data/` (un archivo por letra); `validateBlocks()` avisa en dev si falta algo
-- **Fases 2-6 ⬜**: ver [issues del repo](https://github.com/NataliaSunTor/Letrilandia-App/issues) (prefijos `[F2]`…`[F6]`, `[V1]`)
+| Fase | Estado | Contenido | Issues |
+|---|---|---|---|
+| F0 Setup | ✅ | rama `develop`, ESLint + Prettier, CI (`ci.yml`), deploy (`deploy.yml`) | #2, #3 |
+| F1 Datos | ✅ | `src/data/` (un archivo por letra) + `validateBlocks()` | #10, #18, #19 |
+| F2 Libs | ✅ | `lib/speech.js`, `lib/storage.js`, `lib/feedback.js`, `engine/options.js` | #5, #9, #26 |
+| F3 Pantallas/UI | ✅ | `src/screens/`, `src/exercises/`, `src/ui/`, registro de ejercicios | #4, #8, #15, #24 |
+| F4 Motor | ✅ | `LEVEL_PLAN`: 20 niveles como tabla de recetas (PR #29) | #6 |
+| F5 Extras | ✅ | `config.js`, sílabas inversas (`listeninv`), bloques N/Ñ/T/D (PR #30) | #13, #14, #16, #20, #21, #23 |
+| F6 App completa | ✅ | PWA instalable, multi-perfil, estadísticas para padres, repaso global (PR #36) | #11, #12, #17, #22 |
+| Contenido | ✅ | palabras y frases reales de Natalia, con regla "solo letras ya vistas" (LL aparte) | PR #31, #32, #33 |
+| V1 Pública | ⬜ | CI verde con `package-lock.json` (#28) y deploy verificado en Pages (#7); roadmap en README (#25 ✅) | #7, #25, #28 |
+
+Lista completa: [issues del repo](https://github.com/NataliaSunTor/Letrilandia-App/issues)
 
 ## Bloques actuales (orden Letrilandia)
 
-Vocales 👑 · P (panadero 🍞) · L (lechero 🥛) · M (señora de la montaña ⛰️) · S (señora 🐍)
+Vocales 👑 · P 🍞 · L 🥛 · M ⛰️ · S 🐍 · N 👃 · Ñ 🐭 · T 🎩 · D 👉
+
+Regla de contenido: en cada bloque **solo letras ya vistas** (la LL es letra aparte) y **si una sílaba no tiene palabra, no se pone**. `validateBlocks()` lo comprueba en dev.
 
 Cada bloque: **20 niveles** en camino estilo Candy Crush (de abajo arriba):
 1-5 letra y sílabas · 6-10 palabras de 2 sílabas · 11-15 palabras de 2-3 sílabas · 16-18 frases cortas · 19-20 frases largas (el 20, coronado 👑)
+
+## Funciones
+
+- **Multi-perfil** 👤: selector en la pantalla de inicio; progreso independiente por niño en localStorage
+- **Repaso global** 🎲: examen aleatorio mezclando las letras ya desbloqueadas
+- **Para adultos** 📊: estadísticas de intentos fallidos por bloque y tipo de ejercicio
+- **PWA** 📱: manifest + service worker; instalable en la tablet desde el navegador
 
 ## Cómo añadir una letra nueva
 
