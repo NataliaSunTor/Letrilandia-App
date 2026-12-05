@@ -17,6 +17,15 @@ export const N_LEVELS = 20;
 // Orden de Letrilandia: de lo más simple a lo más complejo
 export const BLOCKS = [BLOCK_VOWELS, blockP, blockL, blockM, blockS, blockN, blockEnye, blockT, blockD];
 
+// Regla de Natalia: una sílaba que no existe en ninguna palabra no se muestra
+// (p. ej. ÑI no existe): se filtra automáticamente en todos los bloques.
+for (const b of BLOCKS) {
+  if (!b.vowelsOnly && Array.isArray(b.syllables)) {
+    const conPalabra = new Set((b.sylWords || []).map((w) => w.syl));
+    b.syllables = b.syllables.filter((s) => conPalabra.has(s));
+  }
+}
+
 // Validación en desarrollo: avisa por consola si un bloque no cumple el esquema
 export function validateBlocks(blocks = BLOCKS) {
   const problems = [];

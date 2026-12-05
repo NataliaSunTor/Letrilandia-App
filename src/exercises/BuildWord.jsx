@@ -40,7 +40,10 @@ export default function BuildWord({ word, emoji, onDone }) {
       <span className="font-black text-purple-800 text-lg">
         ¡Escribe la palabra! ✍️
       </span>
-      <div className="text-7xl">{emoji}</div>
+      <div className="flex items-center gap-3">
+        <SpeakerButton onClick={() => speak(word)} />
+        <div className="text-6xl">{emoji}</div>
+      </div>
       <div className="flex gap-2">
         {letters.map((l, i) => (
           <div
