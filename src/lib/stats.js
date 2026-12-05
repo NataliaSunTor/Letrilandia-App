@@ -2,13 +2,13 @@
 // Se registran de forma centralizada: Session marca el ejercicio actual con statsBegin()
 // y los componentes notifican fallo con buzz() (que llama a statsRecord(false));
 // al acertar, Session llama a statsRecord(true).
-const key = (pid) => `letrilandia-v2-stats:${pid || "gabi"}`;
+const key = (pid) => `letrilandia-v2-stats:${pid || "default"}`;
 
-let activeProfile = "gabi";
+let activeProfile = "default";
 let current = null; // { blockId, type }
 
 export function setStatsProfile(pid) {
-  activeProfile = pid || "gabi";
+  activeProfile = pid || "default";
 }
 
 export function statsBegin(blockId, type) {

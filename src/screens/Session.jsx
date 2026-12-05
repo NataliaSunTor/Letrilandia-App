@@ -5,7 +5,7 @@ import { makeExercises } from "../engine/blocks.js";
 import { speak } from "../lib/speech.js";
 import { statsBegin, statsRecord } from "../lib/stats.js";
 
-export default function Session({ block, level, onWin, onExit }) {
+export default function Session({ block, level, profileName, onWin, onExit }) {
   const [exercises] = useState(() => makeExercises(block, level));
   const [exIdx, setExIdx] = useState(0);
   const [celebrate, setCelebrate] = useState(false);
@@ -32,7 +32,7 @@ export default function Session({ block, level, onWin, onExit }) {
       <div className="min-h-screen bg-gradient-to-b from-green-100 to-emerald-200 flex flex-col items-center justify-center p-6 gap-4">
         <div className="text-8xl">🎉</div>
         <h2 className="text-3xl font-black text-green-800 text-center">
-          ¡Nivel {level} completado, Gabi!
+          ¡Nivel {level} completado, {profileName || "amigo"}!
         </h2>
         <div className="text-4xl">{"⭐".repeat(Math.min(exercises.length, 6))}</div>
         <div className="flex gap-3 mt-2">

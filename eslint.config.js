@@ -23,4 +23,13 @@ export default [
       "no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
     },
   },
+  {
+    // Service worker: globals propios de ServiceWorkerGlobalScope (self, clients, caches...)
+    files: ["public/**/*.js"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "script",
+      globals: { ...globals.browser, ...globals.serviceWorker },
+    },
+  },
 ];
