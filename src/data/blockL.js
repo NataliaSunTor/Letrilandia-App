@@ -1,4 +1,4 @@
-// Bloque L: el lechero. Palabras con P + L + vocales
+// Bloque L: palabras y frases de Natalia (P + L + vocales)
 export default {
   id: "l",
   letter: "L",
@@ -9,33 +9,35 @@ export default {
   syllables: ["la", "le", "li", "lo", "lu"],
   invSyl: ["al", "el", "il", "ol", "ul"],
   sylWords: [
-    { w: "lata", e: "🥫", syl: "la" },
-    { w: "leche", e: "🥛", syl: "le" },
-    { w: "lila", e: "💜", syl: "li" },
-    { w: "loro", e: "🦜", syl: "lo" },
+    { w: "lago", e: "🏞️", syl: "la" }, // TEMP(natalia): palabra con "la" pendiente
+    { w: "león", e: "🦁", syl: "le" }, // TEMP(natalia): palabra con "le" pendiente
+    { w: "lila", e: "🌸", syl: "li" },
+    { w: "lola", e: "👧", syl: "lo" },
     { w: "lupa", e: "🔍", syl: "lu" },
   ],
   words: [
+    { w: "ola", e: "🌊" },
+    { w: "lila", e: "🌸" },
+    { w: "lola", e: "👧" },
     { w: "lupa", e: "🔍" },
-    { w: "polo", e: "🍦" },
     { w: "pila", e: "🔋" },
-    { w: "pulpo", e: "🐙" },
-    { w: "pala", e: "⛏️" },
-    { w: "lata", e: "🥫" },
+    { w: "piel", e: "🖐️" },
     { w: "pelo", e: "💇" },
-    { w: "pollo", e: "🐔" },
-    { w: "lila", e: "💜" },
-    { w: "loro", e: "🦜" },
+    { w: "aula", e: "🏫" },
+    { w: "ala", e: "🪽" },
+    { w: "pulpo", e: "🐙" },
+    { w: "lago", e: "🏞️" }, // TEMP(natalia)
+    { w: "león", e: "🦁" }, // TEMP(natalia)
   ],
   sentences: {
     short: [
-      { text: "la lupa", emoji: "🔍" },
-      { text: "el loro", emoji: "🦜" },
-      { text: "la pala", emoji: "⛏️" },
+      { text: "la ola y la pila", emoji: "🌊" },
+      { text: "la lupa de lola", emoji: "🔍" },
+      { text: "lola ve el ala", emoji: "🪽" }, // TEMP(natalia): frase corta pendiente
     ],
     long: [
-      { text: "pepe apila la pila", emoji: "📦" },
-      { text: "el loro apila la lupa, la pala", emoji: "🧰" },
+      { text: "Lola olia la lila", emoji: "🌸" },
+      { text: "Pepe oía a papa; la mula lamia la miel", emoji: "🍯" },
     ],
   },
 };
