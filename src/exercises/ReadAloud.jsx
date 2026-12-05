@@ -78,7 +78,7 @@ export default function ReadAloud({ target, kind, emoji, onDone }) {
       window.speechSynthesis.cancel();
       rec.start();
       setState("listening");
-    } catch (e) {}
+    } catch (e) { /* sin acceso a storage: se ignora */ }
   };
 
   return (
