@@ -1,4 +1,5 @@
-// Bloque M: palabras y frases de Natalia (P + L + M + vocales)
+// Bloque M: palabras y frases de Natalia. Solo letras vistas: P + L + M + vocales.
+// Regla de Natalia: me, mu no tienen palabra -> fuera (mesa/mula quitadas: mesa tiene S, aún no vista).
 export default {
   id: "m",
   letter: "M",
@@ -6,14 +7,12 @@ export default {
   character: "La señora de la montaña M ⛰️",
   color: "from-fuchsia-300 to-purple-400",
   emoji: "⛰️",
-  syllables: ["ma", "me", "mi", "mo", "mu"],
+  syllables: ["ma", "mi", "mo"],
   invSyl: ["am", "em", "im", "om", "um"],
   sylWords: [
     { w: "mama", e: "👩", syl: "ma" },
-    { w: "mesa", e: "🪑", syl: "me" }, // TEMP(natalia): palabra con "me" pendiente
     { w: "mima", e: "🤲", syl: "mi" },
     { w: "momia", e: "🧟", syl: "mo" },
-    { w: "mula", e: "🫏", syl: "mu" }, // TEMP(natalia): palabra con "mu" pendiente
   ],
   words: [
     { w: "mama", e: "👩" },
@@ -26,8 +25,6 @@ export default {
     { w: "muela", e: "🦷" },
     { w: "pamela", e: "👧" },
     { w: "paloma", e: "🕊️" },
-    { w: "mesa", e: "🪑" }, // TEMP(natalia)
-    { w: "mula", e: "🫏" }, // TEMP(natalia)
   ],
   sentences: {
     short: [
