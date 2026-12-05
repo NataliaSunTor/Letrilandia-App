@@ -11,7 +11,7 @@ import blockD from "./blockD.js";
 
 export { VOWELS, VOWEL_WORDS };
 
-// Niveles por bloque (camino estilo Candy Crush, de abajo arriba)
+// Niveles por bloque (camino estilo Candy Crush: del 1 arriba a la meta abajo)
 export const N_LEVELS = 20;
 
 // Orden de Letrilandia: de lo más simple a lo más complejo

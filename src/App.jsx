@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import Home from "./screens/Home.jsx";
+import Welcome from "./screens/Welcome.jsx";
 import LevelMap from "./screens/LevelMap.jsx";
 import Session from "./screens/Session.jsx";
 import Gallery from "./screens/Gallery.jsx";
@@ -27,6 +28,18 @@ export default function App() {
     setActiveProfile(p.id);
     setProfile(p);
   };
+  // Primer uso (sin perfiles): se pide el nombre del niño antes de entrar
+  if (!profile) {
+    return (
+      <Welcome
+        onSubmit={(name) => {
+          const p = createProfile(name);
+          setActiveProfile(p.id);
+          setProfile(p);
+        }}
+      />
+    );
+  }
   // key=profile.id: al cambiar de perfil se remonta todo y se carga su progreso
   return (
     <AppInner key={profile.id} profile={profile} onProfileChange={changeProfile} />
@@ -110,6 +123,7 @@ function AppInner({ profile, onProfileChange }) {
           key={sessionKey}
           block={block}
           level={level}
+          profileName={profile.name}
           onWin={winLevel}
           onExit={() => {
             setView(isReview ? "home" : "levels");

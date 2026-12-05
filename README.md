@@ -25,15 +25,15 @@ Vocales 👑 · P 🍞 · L 🥛 · M ⛰️ · S 🐍 · N 👃 · Ñ 🐭 · T
 
 Regla de contenido: en cada bloque **solo letras ya vistas** (la LL es letra aparte) y **si una sílaba no tiene palabra, no se pone**. `validateBlocks()` lo comprueba en dev.
 
-Cada bloque: **20 niveles** en camino estilo Candy Crush (de abajo arriba):
+Cada bloque: **20 niveles** en camino estilo Candy Crush (de arriba abajo; la meta, la gran frase, queda abajo del todo 🏁):
 1-5 letra y sílabas · 6-10 palabras de 2 sílabas · 11-15 palabras de 2-3 sílabas · 16-18 frases cortas · 19-20 frases largas (el 20, coronado 👑)
 
 ## Funciones
 
-- **Multi-perfil** 👤: selector en la pantalla de inicio; progreso independiente por niño en localStorage
+- **Multi-perfil** 👤: en el **primer uso se pide el nombre del niño** y se crea su perfil; después, el selector de la pantalla de inicio permite cambiar de niño y el botón ➕ añadir más compañeros. Cada perfil guarda su progreso y sus estadísticas en localStorage, **por dispositivo** (la IP no sirve como usuario: se comparte y cambia). Para sincronizar entre dispositivos haría falta un backend, de momento cada tablet/móvil tiene sus propios niños.
 - **Repaso global** 🎲: examen aleatorio mezclando las letras ya desbloqueadas
 - **Para adultos** 📊: estadísticas de intentos fallidos por bloque y tipo de ejercicio
-- **PWA** 📱: manifest + service worker; instalable en la tablet desde el navegador
+- **PWA** 📱: manifest + service worker; instalable en la tablet desde el navegador. La app se llama solo **Letrilandia** (sin "de Gabi"): cada niño pone su nombre al entrar.
 
 ## Cómo añadir una letra nueva
 
@@ -46,9 +46,11 @@ Los 20 niveles se generan solos; ninguna línea de componentes hace falta.
 npm install
 npm run dev
 npm run lint
-npm run format
+npm test        # tests del motor, datos y perfiles (node --test, sin dependencias)
 npm run build
 ```
+
+`npm run format` / `format:fix` (Prettier) es para uso local; el check de formato no está en la CI.
 
 ## Despliegue
 

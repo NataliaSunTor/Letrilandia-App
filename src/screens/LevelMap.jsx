@@ -26,21 +26,19 @@ export default function LevelMap({ block, progress, onPlay, onBack }) {
         <p className="font-bold text-gray-500 mb-4">
           {done} de {N_LEVELS} niveles completados
         </p>
-        {/* Camino estilo Candy Crush: del 1 (abajo) al 20 (arriba, la gran frase) */}
+        {/* Camino estilo Candy Crush: del 1 (arriba) al 20 (abajo, la meta) */}
         <div className="relative py-4">
           <div className="absolute left-1/2 top-2 bottom-2 w-2 -translate-x-1/2 rounded-full bg-white/70" />
           <div className="relative flex flex-col items-center gap-3">
-            {Array.from({ length: N_LEVELS }, (_, i) => N_LEVELS - i).map(
+            {Array.from({ length: N_LEVELS }, (_, i) => i + 1).map(
               (lvl) => {
                 const completed = lvl <= done;
                 const unlocked = lvl <= done + 1;
                 const isFinal = lvl === N_LEVELS;
-                // zigzag: el nivel 20 queda centrado arriba y baja serpenteando
+                // zigzag: el nivel 20 (la meta) queda centrado abajo del todo
                 const offset = isFinal
                   ? 0
-                  : [56, 96, 56, 0, -56, -96, -56, 0][
-                      (N_LEVELS - 1 - lvl) % 8
-                    ];
+                  : [56, 96, 56, 0, -56, -96, -56, 0][(lvl - 1) % 8];
                 return (
                   <div
                     key={lvl}
@@ -78,7 +76,7 @@ export default function LevelMap({ block, progress, onPlay, onBack }) {
                     )}
                     {lvl === 1 && !isFinal && (
                       <span className="text-[10px] font-black text-gray-400 mt-1">
-                        empieza aquí 👆
+                        empieza aquí 👇
                       </span>
                     )}
                   </div>
@@ -88,7 +86,7 @@ export default function LevelMap({ block, progress, onPlay, onBack }) {
           </div>
         </div>
         <p className="text-center text-xs text-gray-400 font-bold mt-6">
-          Sube el camino: del 1 (más fácil) al {N_LEVELS} (la gran frase) 💪
+          Baja el camino: del 1 (más fácil) al {N_LEVELS} (la meta, abajo del todo) 🏁
         </p>
       </div>
     </div>
