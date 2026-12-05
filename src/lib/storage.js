@@ -20,7 +20,7 @@ function read(key) {
 function write(key, val) {
   try {
     localStorage.setItem(key, JSON.stringify(val));
-  } catch (e) {}
+  } catch (e) { /* sin acceso a storage: se ignora */ }
 }
 
 // ---------- Perfiles (varios niños) ----------
@@ -70,7 +70,7 @@ export function loadProgress(pid) {
     saveProgress(pid, migrated);
     try {
       localStorage.removeItem(KEY_V1);
-    } catch (e) {}
+    } catch (e) { /* sin acceso a storage: se ignora */ }
     return migrated;
   }
   return { ...EMPTY };
@@ -83,6 +83,6 @@ export function saveProgress(pid, p) {
 export function resetProgress(pid) {
   try {
     localStorage.removeItem(pkey(pid));
-  } catch (e) {}
+  } catch (e) { /* sin acceso a storage: se ignora */ }
   return { ...EMPTY };
 }

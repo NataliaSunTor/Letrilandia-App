@@ -33,12 +33,12 @@ export function speak(text, rate = CONFIG.speech.rate) {
     const v = pickVoice();
     if (v) u.voice = v;
     window.speechSynthesis.speak(u);
-  } catch (e) {}
+  } catch (e) { /* sin acceso a storage: se ignora */ }
 }
 
 export function stopSpeaking() {
   try {
     if (typeof window !== "undefined" && "speechSynthesis" in window)
       window.speechSynthesis.cancel();
-  } catch (e) {}
+  } catch (e) { /* sin acceso a storage: se ignora */ }
 }
