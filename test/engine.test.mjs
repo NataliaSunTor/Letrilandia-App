@@ -1,0 +1,40 @@
+// Tests del motor y de la regla de contenido de Natalia:
+// solo letras ya vistas por bloque (LL aparte, "y" solo como conjunción)
+import test from "node:test";
+import assert from "node:assert/strict";
+
+const { BLOCKS, N_LEVELS, validateBlocks } = await import("../src/data/index.js");
+const {
+  LEVEL_PLAN,
+  VOWEL_LEVEL_PLAN,
+  makeExercises,
+  makeVowelExercises,
+} = await import("../src/engine/blocks.js");
+const { makeReviewBlock } = await import("../src/engine/review.js");
+
+test("validateBlocks: ningún bloque usa letras aún no vistas", () => {
+  assert.deepEqual(validateBlocks(), []);
+});
+
+test("hay 20 recetas de nivel por bloque", () => {
+  assert.equal(LEVEL_PLAN.length, N_LEVELS);
+  assert.equal(VOWEL_LEVEL_PLAN.length, N_LEVELS);
+});
+
+test("todos los bloques generan ejercicios no vacíos en los 20 niveles", () => {
+  for (const b of BLOCKS) {
+    for (let lvl = 1; lvl <= N_LEVELS; lvl++) {
+      const exs = b.vowelsOnly ? makeVowelExercises(lvl) : makeExercises(b, lvl);
+      assert.ok(exs.length > 0, `${b.id} nivel ${lvl} sin ejercicios`);
+      for (const ex of exs) assert.ok(ex.type, `${b.id} nivel ${lvl}: ejercicio sin type`);
+    }
+  }
+});
+
+test("el repaso global mezcla solo bloques con progreso", () => {
+  const getDone = (id) => (id === "p" || id === "l" ? 3 : 0);
+  const rb = makeReviewBlock(BLOCKS, getDone);
+  assert.equal(rb.id, "repaso");
+  assert.ok(rb.words.length > 0);
+  assert.ok(rb.sentences.short.length > 0);
+});

@@ -6,7 +6,7 @@ const ACTIVE_KEY = "letrilandia-v2-active";
 
 const EMPTY = { completed: {}, stars: 0 };
 
-const pkey = (pid) => `${KEY_V2}:${pid || "gabi"}`;
+const pkey = (pid) => `${KEY_V2}:${pid || "default"}`;
 
 function read(key) {
   try {
@@ -27,8 +27,8 @@ function write(key, val) {
 
 export function listProfiles() {
   const p = read(PROFILES_KEY);
-  if (Array.isArray(p) && p.length) return p;
-  return [{ id: "gabi", name: "Gabi" }];
+  if (Array.isArray(p)) return p.filter((x) => x && x.id && x.name);
+  return []; // primer uso: todavía no hay perfiles, se pregunta el nombre en Welcome
 }
 
 export function createProfile(name) {
@@ -51,7 +51,7 @@ export function createProfile(name) {
 export function getActiveProfile() {
   const id = read(ACTIVE_KEY);
   const profiles = listProfiles();
-  return profiles.find((p) => p.id === id) || profiles[0];
+  return profiles.find((p) => p.id === id) || profiles[0] || null;
 }
 
 export function setActiveProfile(id) {
