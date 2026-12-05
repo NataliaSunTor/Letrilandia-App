@@ -61,6 +61,7 @@ function listenSylRepaso(ctx) {
 // Sílabas inversas (al, am, is, os...): se oyen y se tocan (issue #20).
 // El componente es el mismo ListenPick; aquí solo cambia el conjunto de datos.
 function listenInvSyl(ctx, n) {
+  if (!ctx.inv.length) return []; // bloque sin sílabas inversas (p. ej. Ñ)
   return pick(ctx.inv, n).map((s) => ({
     type: "listeninv",
     target: s,
@@ -244,8 +245,10 @@ export const LEVEL_PLAN = [
   (ctx) => {
     const repaso = listenSylRepaso(ctx);
     const wd = pick(ctx.pool3, 1)[0];
-    const inv = pick(ctx.inv, 1)[0];
-    return [repaso, { type: "readaloud", target: inv, kind: "syl" }, pickWordText(ctx, wd, 2), readAloudWord(wd), buildWord(wd)];
+    const invEx = ctx.inv.length
+      ? [{ type: "readaloud", target: pick(ctx.inv, 1)[0], kind: "syl" }]
+      : [];
+    return [repaso, ...invEx, pickWordText(ctx, wd, 2), readAloudWord(wd), buildWord(wd)];
   },
   // 16: 2 frases cortas en voz alta + repaso de sílaba
   (ctx) => {

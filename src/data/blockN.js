@@ -1,4 +1,4 @@
-// Bloque N: la nariz. Palabras con P + L + M + S + N + vocales
+// Bloque N: palabras y frases de Natalia (P + L + M + S + N + vocales)
 export default {
   id: "n",
   letter: "N",
@@ -7,33 +7,38 @@ export default {
   color: "from-lime-300 to-green-400",
   emoji: "👃",
   syllables: ["na", "ne", "ni", "no", "nu"],
-  invSyl: ["an", "en", "in", "on", "un"],
+  invSyl: ["an", "en", "in", "on", "un"], // TEMP(natalia): "ul" -> "un"
   sylWords: [
-    { w: "nano", e: "🧙", syl: "na" },
+    { w: "nata", e: "🍮", syl: "na" },
     { w: "nena", e: "👧", syl: "ne" },
-    { w: "nido", e: "🪺", syl: "ni" },
-    { w: "nono", e: "🤡", syl: "no" },
-    { w: "nube", e: "☁️", syl: "nu" },
+    { w: "nieto", e: "👴", syl: "ni" },
+    { w: "noria", e: "🎡", syl: "no" }, // TEMP(natalia): palabra con "no" pendiente
+    { w: "nube", e: "☁️", syl: "nu" }, // TEMP(natalia): palabra con "nu" pendiente
   ],
   words: [
-    { w: "nano", e: "🧙" },
     { w: "nena", e: "👧" },
-    { w: "nido", e: "🪺" },
-    { w: "nube", e: "☁️" },
+    { w: "nene", e: "👦" },
+    { w: "enano", e: "🧙" },
+    { w: "pino", e: "🌲" },
     { w: "luna", e: "🌙" },
+    { w: "peine", e: "🪮" },
     { w: "mano", e: "✋" },
-    { w: "misa", e: "⛪" },
-    { w: "sana", e: "💚" },
+    { w: "mono", e: "🐒" },
+    { w: "molino", e: "🌬️" },
+    { w: "nata", e: "🍮" },
+    { w: "nieto", e: "👴" },
+    { w: "noria", e: "🎡" }, // TEMP(natalia)
+    { w: "nube", e: "☁️" }, // TEMP(natalia)
   ],
   sentences: {
     short: [
-      { text: "la luna", emoji: "🌙" },
-      { text: "nano y nena", emoji: "🧙" },
-      { text: "mamá me ama", emoji: "❤️" },
+      { text: "La lana me pesa", emoji: "🧶" },
+      { text: "la nata y la miel", emoji: "🍯" },
+      { text: "la mano del nieto", emoji: "✋" }, // TEMP(natalia): frase corta pendiente
     ],
     long: [
-      { text: "la luna y el sol, nano y nena", emoji: "🌙" },
-      { text: "mi mamá me ama y nano sonríe", emoji: "😊" },
+      { text: "Pepe es el nieto de Lola", emoji: "👴" },
+      { text: "la leona no es mala, solo ama las amapolas", emoji: "🌺" },
     ],
   },
 };
