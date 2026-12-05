@@ -7,6 +7,7 @@ export default {
   color: "from-rose-300 to-pink-400",
   emoji: "🐍",
   syllables: ["sa", "se", "si", "so", "su"],
+  invSyl: ["as", "es", "is", "os", "us"],
   sylWords: [
     { w: "sapo", e: "🐸", syl: "sa" },
     { w: "sello", e: "📪", syl: "se" },

@@ -1,4 +1,5 @@
 // Única vía de audio de la app: síntesis de voz en español
+import CONFIG from "../config.js";
 let cachedVoice = null;
 
 function pickVoice() {
@@ -22,12 +23,12 @@ if (typeof window !== "undefined" && "speechSynthesis" in window) {
   };
 }
 
-export function speak(text, rate = 0.85) {
+export function speak(text, rate = CONFIG.speech.rate) {
   try {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "es-ES";
+    u.lang = CONFIG.speech.lang;
     u.rate = rate;
     const v = pickVoice();
     if (v) u.voice = v;

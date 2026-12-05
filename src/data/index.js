@@ -4,6 +4,10 @@ import blockP from "./blockP.js";
 import blockL from "./blockL.js";
 import blockM from "./blockM.js";
 import blockS from "./blockS.js";
+import blockN from "./blockN.js";
+import blockEnye from "./blockEnye.js";
+import blockT from "./blockT.js";
+import blockD from "./blockD.js";
 
 export { VOWELS, VOWEL_WORDS };
 
@@ -11,7 +15,7 @@ export { VOWELS, VOWEL_WORDS };
 export const N_LEVELS = 20;
 
 // Orden de Letrilandia: de lo más simple a lo más complejo
-export const BLOCKS = [BLOCK_VOWELS, blockP, blockL, blockM, blockS];
+export const BLOCKS = [BLOCK_VOWELS, blockP, blockL, blockM, blockS, blockN, blockEnye, blockT, blockD];
 
 // Validación en desarrollo: avisa por consola si un bloque no cumple el esquema
 export function validateBlocks(blocks = BLOCKS) {

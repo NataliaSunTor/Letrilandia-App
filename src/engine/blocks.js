@@ -25,6 +25,7 @@ function blockCtx(block) {
   return {
     block,
     syl: block.syllables,
+    inv: block.invSyl || [],
     words,
     sylWords: block.sylWords,
     pool2: twoSyl.length >= 3 ? twoSyl : words,
@@ -55,6 +56,17 @@ function listenSylRepaso(ctx) {
     options: shuffle(ctx.syl),
     prompt: "Repaso: ¿cuál es esta sílaba? 👂",
   };
+}
+
+// Sílabas inversas (al, am, is, os...): se oyen y se tocan (issue #20).
+// El componente es el mismo ListenPick; aquí solo cambia el conjunto de datos.
+function listenInvSyl(ctx, n) {
+  return pick(ctx.inv, n).map((s) => ({
+    type: "listeninv",
+    target: s,
+    options: shuffle([s, ...distractors(ctx.inv, s, 3)]),
+    prompt: "Escucha y toca la sílaba inversa 👂",
+  }));
 }
 
 function readWordPict(ctx, wd, nOthers) {
@@ -166,12 +178,12 @@ export const LEVEL_PLAN = [
     const b = pick(ctx.pool2, 1)[0];
     return [...reads, ...readalouds, buildWord(b)];
   },
-  // 8: oír palabra -> texto + 2 en voz alta + construir
+  // 8: sílaba inversa + oír palabra -> texto + 2 en voz alta + construir
   (ctx) => {
     const picks = pick(ctx.pool2, 2).map((wd) => pickWordText(ctx, wd, 2));
     const readalouds = pick(ctx.pool2, 2).map(readAloudWord);
     const b = pick(ctx.pool2, 1)[0];
-    return [...picks, ...readalouds, buildWord(b)];
+    return [...listenInvSyl(ctx, 1), ...picks, ...readalouds, buildWord(b)];
   },
   // 9: trazar la letra + 2 construir + 2 en voz alta
   (ctx) => [
@@ -191,7 +203,7 @@ export const LEVEL_PLAN = [
       options: shuffle(ctx.syl),
     };
     const wd = pick(ctx.pool2, 1)[0];
-    return [repaso, firstsyl, readWordPict(ctx, wd, 2), readAloudWord(wd), buildWord(wd)];
+    return [repaso, ...listenInvSyl(ctx, 1), firstsyl, readWordPict(ctx, wd, 2), readAloudWord(wd), buildWord(wd)];
   },
   // 11: palabras 2-3 sílabas -> pictograma + en voz alta + construir
   (ctx) => {
@@ -228,11 +240,12 @@ export const LEVEL_PLAN = [
     const lw = pick(ctx.pool3, 1)[0];
     return [trace, ...builds, readAloudWord(lw)];
   },
-  // 15: repaso de la franja 11-15
+  // 15: repaso de la franja 11-15 + sílaba inversa en voz alta
   (ctx) => {
     const repaso = listenSylRepaso(ctx);
     const wd = pick(ctx.pool3, 1)[0];
-    return [repaso, pickWordText(ctx, wd, 2), readAloudWord(wd), buildWord(wd)];
+    const inv = pick(ctx.inv, 1)[0];
+    return [repaso, { type: "readaloud", target: inv, kind: "syl" }, pickWordText(ctx, wd, 2), readAloudWord(wd), buildWord(wd)];
   },
   // 16: 2 frases cortas en voz alta + repaso de sílaba
   (ctx) => {

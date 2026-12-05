@@ -7,6 +7,7 @@ export default {
   color: "from-sky-300 to-blue-400",
   emoji: "🍞",
   syllables: ["pa", "pe", "pi", "po", "pu"],
+  invSyl: ["ap", "ep", "ip", "op", "up"],
   sylWords: [
     { w: "papá", e: "👨", syl: "pa" },
     { w: "pepe", e: "👱", syl: "pe" },
