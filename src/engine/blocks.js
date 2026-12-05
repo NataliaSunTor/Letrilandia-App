@@ -311,7 +311,7 @@ const VOWEL_WORDS_MID = [
   ],
   // 16-18: combinaciones de vocales en voz alta
   () =>
-    pick(["a e", "i o", "o u", "a i", "e u"], 3).map((t) => ({inea
+    pick(["a e", "i o", "o u", "a i", "e u"], 3).map((t) => ({
       type: "readaloud",
       target: t,
       kind: "sentence",
