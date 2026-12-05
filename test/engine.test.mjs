@@ -16,6 +16,25 @@ test("validateBlocks: ningún bloque usa letras aún no vistas", () => {
   assert.deepEqual(validateBlocks(), []);
 });
 
+test("solo se usan sílabas que existen en alguna palabra (ÑI no existe)", () => {
+  for (const b of BLOCKS) {
+    if (b.vowelsOnly) continue;
+    const conPalabra = new Set((b.sylWords || []).map((w) => w.syl));
+    for (const s of b.syllables)
+      assert.ok(conPalabra.has(s), `${b.id}: la sílaba ${s} no tiene palabra`);
+  }
+});
+
+test("el nivel 20 es largo y mezcla todos los tipos de ejercicio", () => {
+  for (const b of BLOCKS) {
+    const exs = b.vowelsOnly ? makeVowelExercises(20) : makeExercises(b, 20);
+    assert.ok(exs.length >= 5, `${b.id}: nivel 20 solo tiene ${exs.length} ejercicios`);
+    const tipos = new Set(exs.map((e) => e.type));
+    assert.ok(tipos.has("readaloud"), `${b.id}: el nivel 20 debe incluir leer en voz alta`);
+    assert.ok(tipos.size >= 4, `${b.id}: el 20 mezcla pocos tipos (${[...tipos].join(",")})`);
+  }
+});
+
 test("hay 20 recetas de nivel por bloque", () => {
   assert.equal(LEVEL_PLAN.length, N_LEVELS);
   assert.equal(VOWEL_LEVEL_PLAN.length, N_LEVELS);

@@ -10,7 +10,8 @@ import { shuffle, pick, distractors } from "./options.js";
 //  6-10  + palabras de 2 sílabas con la letra del bloque
 //  11-15 + palabras de 2-3 sílabas con todas las letras aprendidas
 //  16-18 + frases cortas (leer en voz alta)
-//  19-20 + frases largas (leer en voz alta); el 20 es la gran frase final
+//  19    + frases largas (leer en voz alta)
+//  20    nivel final largo: la gran frase + mezcla de todos los ejercicios hechos
 
 function nSyllables(w) {
   const m = w.toLowerCase().match(/[aeiouáéíóúü]+/g);
@@ -274,8 +275,28 @@ export const LEVEL_PLAN = [
   },
   // 19: 2 frases largas en voz alta
   (ctx) => pick(ctx.sentences.long, 2).map(readAloudSentence),
-  // 20: ¡la gran frase final!
-  (ctx) => [readAloudSentence(ctx.sentences.long[ctx.sentences.long.length - 1])],
+  // 20: ¡nivel final largo! La gran frase + mezcla de todos los ejercicios hechos
+  (ctx) => {
+    const gran = readAloudSentence(ctx.sentences.long[ctx.sentences.long.length - 1]);
+    const wd = pick(ctx.pool3, 1)[0];
+    const sw = pick(ctx.sylWords, 1)[0];
+    return [
+      { type: "trace", target: ctx.letter },
+      ...listenSyl(ctx, 1, 2),
+      readWordPict(ctx, wd, 2),
+      pickWordText(ctx, wd, 2),
+      {
+        type: "firstsyl",
+        word: sw.w,
+        emoji: sw.e,
+        syl: sw.syl,
+        options: shuffle(ctx.syl),
+      },
+      buildWord(wd),
+      readAloudWord(wd),
+      gran,
+    ];
+  },
 ];
 
 // ---------- Bloque de vocales: misma estructura, tabla propia ----------
@@ -388,8 +409,25 @@ export const VOWEL_LEVEL_PLAN = [
     { type: "readaloud", target: "a e i o", kind: "sentence", emoji: "👄" },
     { type: "readaloud", target: "e i o u", kind: "sentence", emoji: "👄" },
   ],
-  // 20: todas las vocales
-  () => [{ type: "readaloud", target: "a e i o u", kind: "sentence", emoji: "👑" }],
+  // 20: mezcla final de vocales (trazar, oír, palabra, gran frase...)
+  () => [
+    { type: "trace", target: "a" },
+    ...pick(VOWELS, 2).map((v) => listenVowel(v, 2)),
+    ...pick(VOWEL_WORDS, 1).map((wd) => ({
+      type: "firstvowel",
+      word: wd.w,
+      emoji: wd.e,
+      v: wd.v,
+      options: shuffle(VOWELS),
+    })),
+    ...pick(VOWEL_WORDS, 1).map((wd) => ({
+      type: "readaloud",
+      target: wd.w,
+      kind: "word",
+      emoji: wd.e,
+    })),
+    { type: "readaloud", target: "a e i o u", kind: "sentence", emoji: "👑" },
+  ],
 ];
 
 // ---------- API pública ----------
