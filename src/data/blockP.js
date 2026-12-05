@@ -1,4 +1,5 @@
-// Bloque P: el panadero. Palabras solo con P + vocales
+// Bloque P: palabras y frases de Natalia. Solo letras vistas: P + vocales.
+// Regla de Natalia: si una sílaba no tiene palabra, la sílaba no se pone (po, pu fuera).
 export default {
   id: "p",
   letter: "P",
@@ -6,32 +7,30 @@ export default {
   character: "El panadero P 🍞",
   color: "from-sky-300 to-blue-400",
   emoji: "🍞",
-  syllables: ["pa", "pe", "pi", "po", "pu"],
+  syllables: ["pa", "pe", "pi"],
+  invSyl: ["ap", "ep", "ip", "op", "up"],
   sylWords: [
-    { w: "papá", e: "👨", syl: "pa" },
-    { w: "pepe", e: "👱", syl: "pe" },
-    { w: "pipa", e: "🌰", syl: "pi" },
-    { w: "pupa", e: "🤕", syl: "pu" },
-    { w: "poma", e: "🍎", syl: "po" },
+    { w: "papa", e: "👨", syl: "pa" },
+    { w: "pepe", e: "👦", syl: "pe" },
+    { w: "pipi", e: "💧", syl: "pi" },
   ],
   words: [
-    { w: "papá", e: "👨" },
-    { w: "pepe", e: "👱" },
-    { w: "pipa", e: "🌰" },
-    { w: "pupa", e: "🤕" },
-    { w: "pipí", e: "💧" },
-    { w: "papa", e: "🥔" },
-    { w: "poma", e: "🍎" },
+    { w: "papa", e: "👨" },
+    { w: "pepe", e: "👦" },
+    { w: "pipi", e: "💧" },
+    { w: "aupa", e: "🤲" },
+    { w: "pie", e: "🦶" },
   ],
   sentences: {
+    // TEMP(natalia): frases de P pendientes; compuestas solo con tus palabras
     short: [
-      { text: "papá papa", emoji: "🍞" },
-      { text: "pepe pipa", emoji: "🌰" },
-      { text: "pupa pupa", emoji: "🤕" },
+      { text: "papa y pepe", emoji: "👨" },
+      { text: "aupa, pepe", emoji: "🤲" },
+      { text: "pipi y papa", emoji: "💧" },
     ],
     long: [
-      { text: "papá apapa a pepe", emoji: "🎁" },
-      { text: "pepe papa pipa, papá papa", emoji: "🍽️" },
+      { text: "papa, pepe y pipi", emoji: "👨" },
+      { text: "aupa, papa y pepe", emoji: "🤲" },
     ],
   },
 };

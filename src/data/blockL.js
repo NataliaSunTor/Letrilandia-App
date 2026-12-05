@@ -1,4 +1,5 @@
-// Bloque L: el lechero. Palabras con P + L + vocales
+// Bloque L: palabras y frases de Natalia. Solo letras vistas: P + L (sin LL) + vocales.
+// Regla de Natalia: la, le no tienen palabra -> fuera. "ll" es letra aparte (no hay pollo/silla/llave).
 export default {
   id: "l",
   letter: "L",
@@ -6,35 +7,37 @@ export default {
   character: "El lechero L 🥛",
   color: "from-emerald-300 to-green-400",
   emoji: "🥛",
-  syllables: ["la", "le", "li", "lo", "lu"],
+  syllables: ["li", "lo", "lu"],
+  invSyl: ["al", "el", "il", "ol", "ul"],
   sylWords: [
-    { w: "lata", e: "🥫", syl: "la" },
-    { w: "leche", e: "🥛", syl: "le" },
-    { w: "lila", e: "💜", syl: "li" },
-    { w: "loro", e: "🦜", syl: "lo" },
+    { w: "lila", e: "🌸", syl: "li" },
+    { w: "lola", e: "👧", syl: "lo" },
     { w: "lupa", e: "🔍", syl: "lu" },
   ],
   words: [
+    { w: "ola", e: "🌊" },
+    { w: "lila", e: "🌸" },
+    { w: "lola", e: "👧" },
     { w: "lupa", e: "🔍" },
-    { w: "polo", e: "🍦" },
     { w: "pila", e: "🔋" },
-    { w: "pulpo", e: "🐙" },
-    { w: "pala", e: "⛏️" },
-    { w: "lata", e: "🥫" },
+    { w: "piel", e: "🖐️" },
     { w: "pelo", e: "💇" },
-    { w: "pollo", e: "🐔" },
-    { w: "lila", e: "💜" },
-    { w: "loro", e: "🦜" },
+    { w: "aula", e: "🏫" },
+    { w: "ala", e: "🪽" },
+    { w: "pulpo", e: "🐙" },
   ],
   sentences: {
     short: [
-      { text: "la lupa", emoji: "🔍" },
-      { text: "el loro", emoji: "🦜" },
-      { text: "la pala", emoji: "⛏️" },
+      { text: "la ola y la pila", emoji: "🌊" },
+      // TEMP(natalia): "la lupa de lola" -> "de" tiene D aún no vista; adaptada:
+      { text: "la lupa y lola", emoji: "🔍" },
+      { text: "lola oye el ala", emoji: "🪽" }, // TEMP(natalia): 3ª frase corta pendiente
     ],
     long: [
-      { text: "pepe apila la pila", emoji: "📦" },
-      { text: "el loro apila la lupa, la pala", emoji: "🧰" },
+      { text: "Lola olia la lila", emoji: "🌸" },
+      // TEMP(natalia): la original decía "la mula lamia la miel" (M aún no vista en L);
+      // adaptada solo con letras de P+L+vocales:
+      { text: "Pepe oía a papa; lola oye la lupa", emoji: "🔍" },
     ],
   },
 };
