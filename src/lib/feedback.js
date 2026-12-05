@@ -5,5 +5,5 @@ export function buzz(ms = 100) {
   statsRecord(false);
   try {
     if (typeof navigator !== "undefined" && navigator.vibrate) navigator.vibrate(ms);
-  } catch (e) {}
+  } catch (e) { /* sin acceso a storage: se ignora */ }
 }
