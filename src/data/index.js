@@ -20,6 +20,9 @@ export const BLOCKS = [BLOCK_VOWELS, blockP, blockL, blockM, blockS, blockN, blo
 // Validación en desarrollo: avisa por consola si un bloque no cumple el esquema
 export function validateBlocks(blocks = BLOCKS) {
   const problems = [];
+  // Regla de Natalia: en cada bloque solo pueden aparecer letras ya vistas
+  // (LL cuenta como letra aparte; la "y" solo se permite como conjunción)
+  const seen = new Set(VOWELS.map((v) => v.toLowerCase()));
   for (const b of blocks) {
     if (!b.id || !b.letter || !b.emoji) problems.push(`${b.id}: falta id/letter/emoji`);
     if (!b.vowelsOnly) {
@@ -33,6 +36,36 @@ export function validateBlocks(blocks = BLOCKS) {
         if (!(b.sylWords || []).some((w) => w.syl === s))
           problems.push(`${b.id}: la sílaba ${s} no tiene palabra en sylWords`);
       }
+      const allowed = new Set([...seen, b.letter.toLowerCase()]);
+      const checkText = (text, where) => {
+        // normaliza: minúsculas, sin acentos (á->a, í->i...) pero conservando la ñ
+        const letters = String(text)
+          .toLowerCase()
+          .replace(/ñ/g, "\u0001")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/\u0001/g, "ñ")
+          .replace(/[^a-zñ]/g, "");
+        for (let i = 0; i < letters.length; i++) {
+          const ch = letters[i];
+          if (ch === "y") continue; // conjunción "y" en las frases
+          if (ch === "l" && letters[i + 1] === "l" && !allowed.has("ll")) {
+            problems.push(`${b.id}: '${text}' usa LL antes de tiempo (${where})`);
+            return;
+          }
+          if (!allowed.has(ch)) {
+            problems.push(`${b.id}: '${text}' usa la letra '${ch}' aún no vista (${where})`);
+            return;
+          }
+        }
+      };
+      (b.syllables || []).forEach((s) => checkText(s, "syllables"));
+      (b.invSyl || []).forEach((s) => checkText(s, "invSyl"));
+      (b.words || []).forEach((w) => checkText(w.w, "words"));
+      (b.sylWords || []).forEach((w) => checkText(w.w, "sylWords"));
+      (b.sentences?.short || []).forEach((s) => checkText(s.text, "short"));
+      (b.sentences?.long || []).forEach((s) => checkText(s.text, "long"));
+      for (const ch of allowed) seen.add(ch);
     }
   }
   if (problems.length && typeof console !== "undefined") {
