@@ -1,15 +1,23 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import BigButton from "../ui/BigButton.jsx";
 import { EXERCISES } from "../exercises/registry.js";
 import { makeExercises } from "../engine/blocks.js";
 import { speak } from "../lib/speech.js";
+import { statsBegin, statsRecord } from "../lib/stats.js";
 
 export default function Session({ block, level, onWin, onExit }) {
   const [exercises] = useState(() => makeExercises(block, level));
   const [exIdx, setExIdx] = useState(0);
   const [celebrate, setCelebrate] = useState(false);
 
+  // estadísticas (#12): registrar el ejercicio actual y los aciertos
+  useEffect(() => {
+    const ex = exercises[exIdx];
+    if (ex) statsBegin(block.id, ex.type);
+  }, [exIdx, exercises, block.id]);
+
   const next = useCallback(() => {
+    statsRecord(true);
     const isLast = exIdx + 1 >= exercises.length;
     if (isLast) {
       setCelebrate(true);
