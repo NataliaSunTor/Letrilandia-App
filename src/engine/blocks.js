@@ -279,7 +279,7 @@ function listenVowel(v, nDistract) {
 const VOWEL_WORDS_MID = [
   // 6-10: 3 palabras en voz alta + 2 de vocal inicial
   () => [
-    ...pick(VOWEL_WORDS, 3).map((wd) => ({ cependant,
+    ...pick(VOWEL_WORDS, 3).map((wd) => ({
       type: "readaloud",
       target: wd.w,
       kind: "word",
@@ -311,7 +311,7 @@ const VOWEL_WORDS_MID = [
   ],
   // 16-18: combinaciones de vocales en voz alta
   () =>
-    pick(["a e", "i o", "o u", "a i", "e u"], 3).map((t) => ({
+    pick(["a e", "i o", "o u", "a i", "e u"], 3).map((t) => ({inea
       type: "readaloud",
       target: t,
       kind: "sentence",
