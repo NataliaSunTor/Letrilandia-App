@@ -1,4 +1,5 @@
-// Bloque S: palabras y frases de Natalia (P + L + M + S + vocales)
+// Bloque S: palabras y frases de Natalia. Solo letras vistas: P + L + M + S + vocales.
+// Regla de Natalia: sa, si, su no tienen palabra -> fuera (sapo/sumo quitados; silla tiene LL, letra aparte).
 export default {
   id: "s",
   letter: "S",
@@ -6,14 +7,12 @@ export default {
   character: "La señora S 🐍",
   color: "from-rose-300 to-pink-400",
   emoji: "🐍",
-  syllables: ["sa", "se", "si", "so", "su"],
+  syllables: ["se", "so"],
   invSyl: ["as", "es", "is", "os", "us"],
   sylWords: [
-    { w: "sapo", e: "🐸", syl: "sa" }, // TEMP(natalia): palabra con "sa" pendiente
     { w: "seso", e: "🧠", syl: "se" },
-    { w: "silla", e: "🪑", syl: "si" }, // TEMP(natalia): palabra con "si" pendiente
     { w: "sosa", e: "🤪", syl: "so" },
-    { w: "sumo", e: "🤼", syl: "su" }, // TEMP(natalia): palabra con "su" pendiente
+    { w: "sopa", e: "🍲", syl: "so" },
   ],
   words: [
     { w: "sosa", e: "🤪" },
@@ -24,9 +23,6 @@ export default {
     { w: "mesa", e: "🪑" },
     { w: "suelo", e: "🟫" },
     { w: "espuma", e: "🫧" },
-    { w: "sapo", e: "🐸" }, // TEMP(natalia)
-    { w: "silla", e: "🪑" }, // TEMP(natalia)
-    { w: "sumo", e: "🤼" }, // TEMP(natalia)
   ],
   sentences: {
     short: [
