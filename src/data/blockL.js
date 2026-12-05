@@ -1,4 +1,5 @@
-// Bloque L: palabras y frases de Natalia (P + L + vocales)
+// Bloque L: palabras y frases de Natalia. Solo letras vistas: P + L (sin LL) + vocales.
+// Regla de Natalia: la, le no tienen palabra -> fuera. "ll" es letra aparte (no hay pollo/silla/llave).
 export default {
   id: "l",
   letter: "L",
@@ -6,11 +7,9 @@ export default {
   character: "El lechero L 🥛",
   color: "from-emerald-300 to-green-400",
   emoji: "🥛",
-  syllables: ["la", "le", "li", "lo", "lu"],
+  syllables: ["li", "lo", "lu"],
   invSyl: ["al", "el", "il", "ol", "ul"],
   sylWords: [
-    { w: "lago", e: "🏞️", syl: "la" }, // TEMP(natalia): palabra con "la" pendiente
-    { w: "león", e: "🦁", syl: "le" }, // TEMP(natalia): palabra con "le" pendiente
     { w: "lila", e: "🌸", syl: "li" },
     { w: "lola", e: "👧", syl: "lo" },
     { w: "lupa", e: "🔍", syl: "lu" },
@@ -26,18 +25,19 @@ export default {
     { w: "aula", e: "🏫" },
     { w: "ala", e: "🪽" },
     { w: "pulpo", e: "🐙" },
-    { w: "lago", e: "🏞️" }, // TEMP(natalia)
-    { w: "león", e: "🦁" }, // TEMP(natalia)
   ],
   sentences: {
     short: [
       { text: "la ola y la pila", emoji: "🌊" },
-      { text: "la lupa de lola", emoji: "🔍" },
-      { text: "lola ve el ala", emoji: "🪽" }, // TEMP(natalia): frase corta pendiente
+      // TEMP(natalia): "la lupa de lola" -> "de" tiene D aún no vista; adaptada:
+      { text: "la lupa y lola", emoji: "🔍" },
+      { text: "lola oye el ala", emoji: "🪽" }, // TEMP(natalia): 3ª frase corta pendiente
     ],
     long: [
       { text: "Lola olia la lila", emoji: "🌸" },
-      { text: "Pepe oía a papa; la mula lamia la miel", emoji: "🍯" },
+      // TEMP(natalia): la original decía "la mula lamia la miel" (M aún no vista en L);
+      // adaptada solo con letras de P+L+vocales:
+      { text: "Pepe oía a papa; lola oye la lupa", emoji: "🔍" },
     ],
   },
 };

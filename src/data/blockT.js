@@ -1,4 +1,6 @@
-// Bloque T: el sombrero. Palabras con P + L + M + S + N + Ñ + T + vocales
+// Bloque T. Solo letras vistas: P+L+M+S+N+Ñ+T+vocales.
+// TEMP(natalia): palabras/frases de T pendientes de enviar; de momento solo las que cumplen
+// la regla (toga/tubo quitadas: G y B aún no vistas; "come" -> "toma").
 export default {
   id: "t",
   letter: "T",
@@ -6,20 +8,16 @@ export default {
   character: "El sombrero T 🎩",
   color: "from-indigo-300 to-violet-400",
   emoji: "🎩",
-  syllables: ["ta", "te", "ti", "to", "tu"],
+  syllables: ["ta", "te", "ti"],
   invSyl: ["at", "et", "it", "ot", "ut"],
   sylWords: [
     { w: "tapa", e: "🧢", syl: "ta" },
     { w: "tela", e: "🧵", syl: "te" },
     { w: "tito", e: "👨", syl: "ti" },
-    { w: "toga", e: "👘", syl: "to" },
-    { w: "tubo", e: "🧪", syl: "tu" },
   ],
   words: [
     { w: "tapa", e: "🧢" },
     { w: "tito", e: "👨" },
-    { w: "toga", e: "👘" },
-    { w: "tubo", e: "🧪" },
     { w: "tela", e: "🧵" },
     { w: "pato", e: "🦆" },
     { w: "mata", e: "🌿" },
@@ -33,7 +31,7 @@ export default {
     ],
     long: [
       { text: "el pato y la pata, tito y nato", emoji: "🦆" },
-      { text: "tito come sopa y tapa la mesa", emoji: "🍽️" },
+      { text: "tito toma sopa y tapa la mesa", emoji: "🍽️" }, // TEMP: era "come" (C aún no vista)
     ],
   },
 };
