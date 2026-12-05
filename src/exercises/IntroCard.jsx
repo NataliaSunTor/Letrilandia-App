@@ -19,9 +19,14 @@ export default function IntroCard({ block, onDone }) {
         </div>
         <div className="font-bold text-gray-500">{block.character}</div>
       </div>
-      <p className="font-black text-purple-700 text-center">
-        Toca cada una y escúchala 👂
-      </p>
+      <div className="flex items-center gap-3">
+        <SpeakerButton
+          onClick={() => speak(block.vowelsOnly ? "a e i o u" : block.letter)}
+        />
+        <p className="font-black text-purple-700 text-center">
+          Toca cada una y escúchala 👂
+        </p>
+      </div>
       <div className="flex flex-wrap justify-center gap-2">
         {items.map((s) => (
           <BigButton

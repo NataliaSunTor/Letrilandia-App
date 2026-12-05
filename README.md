@@ -23,7 +23,7 @@ Lista completa: [issues del repo](https://github.com/NataliaSunTor/Letrilandia-A
 
 Vocales 👑 · P 🍞 · L 🥛 · M ⛰️ · S 🐍 · N 👃 · Ñ 🐭 · T 🎩 · D 👉
 
-Regla de contenido: en cada bloque **solo letras ya vistas** (la LL es letra aparte) y **si una sílaba no tiene palabra, no se pone**. `validateBlocks()` lo comprueba en dev.
+Regla de contenido: en cada bloque **solo letras ya vistas** (la LL es letra aparte) y **si una sílaba no tiene palabra, no se pone** (se filtra sola en `data/index.js`; p. ej. ÑI no existe). `validateBlocks()` lo comprueba en dev.
 
 Cada bloque: **20 niveles** en camino estilo Candy Crush (de arriba abajo; la meta, la gran frase, queda abajo del todo 🏁):
 1-5 letra y sílabas · 6-10 palabras de 2 sílabas · 11-15 palabras de 2-3 sílabas · 16-18 frases cortas · 19-20 frases largas (el 20, coronado 👑)
@@ -33,7 +33,11 @@ Cada bloque: **20 niveles** en camino estilo Candy Crush (de arriba abajo; la me
 - **Multi-perfil** 👤: en el **primer uso se pide el nombre del niño** y se crea su perfil; después, el selector de la pantalla de inicio permite cambiar de niño y el botón ➕ añadir más compañeros. Cada perfil guarda su progreso y sus estadísticas en localStorage, **por dispositivo** (la IP no sirve como usuario: se comparte y cambia). Para sincronizar entre dispositivos haría falta un backend, de momento cada tablet/móvil tiene sus propios niños.
 - **Repaso global** 🎲: examen aleatorio mezclando las letras ya desbloqueadas
 - **Para adultos** 📊: estadísticas de intentos fallidos por bloque y tipo de ejercicio
-- **PWA** 📱: manifest + service worker; instalable en la tablet desde el navegador. La app se llama solo **Letrilandia** (sin "de Gabi"): cada niño pone su nombre al entrar.
+- **PWA** 📱: manifest + service worker; instalable en la tablet desde el navegador. La app se llama solo **Letrilandia** (sin "de Gabi"): cada niño pone su nombre al entrar. El service worker usa caché v2 y páginas "network-first": si el enlace parece viejo, es caché del navegador (recarga forzada o ventana privada).
+- **🔊 Oír todo**: todos los enunciados tienen botón para escucharlos y repetir cuantas veces se quiera.
+- **📢 Leer en voz alta**: la palabra/frase **nunca se oye**; se lee en la pantalla y el móvil valida **palabra por palabra** (cada palabra dicha bien se marca en verde).
+- **✍️ Trazar**: la "a" minúscula se dibuja redondeada (ɑ, círculo + palo), no con "sombrero".
+- **🏁 Nivel 20**: nivel final largo que mezcla todos los tipos de ejercicio y acaba con la gran frase.
 
 ## Cómo añadir una letra nueva
 

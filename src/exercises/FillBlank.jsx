@@ -13,9 +13,14 @@ export default function FillBlank({ word, emoji, missing, options, onDone }) {
   }, [word]);
   return (
     <div className="flex flex-col items-center gap-6 w-full">
-      <span className="font-black text-purple-800 text-lg">
-        ¿Qué letra falta? 🕳️
-      </span>
+      <div className="flex items-center gap-3">
+        <SpeakerButton
+          onClick={() => speak("¿Qué letra falta en " + word + "?")}
+        />
+        <span className="font-black text-purple-800 text-lg">
+          ¿Qué letra falta? 🕳️
+        </span>
+      </div>
       <div className="text-6xl">{emoji}</div>
       <div className="flex gap-1 items-center">
         {word.split("").map((l, i) => (

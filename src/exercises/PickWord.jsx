@@ -12,9 +12,12 @@ export default function PickWord({ word, emoji, options, onDone }) {
   }, [word]);
   return (
     <div className="flex flex-col items-center gap-6 w-full">
-      <span className="font-black text-purple-800 text-lg">
-        Escucha y toca la palabra 👂
-      </span>
+      <div className="flex items-center gap-3">
+        <SpeakerButton onClick={() => speak(word)} />
+        <span className="font-black text-purple-800 text-lg">
+          Escucha y toca la palabra 👂
+        </span>
+      </div>
       <div className="text-7xl">{emoji}</div>
       <div className="flex flex-col gap-3 w-full max-w-xs">
         {options.map((o) => (

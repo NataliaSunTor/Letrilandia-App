@@ -6,6 +6,23 @@ import BigButton from "../ui/BigButton.jsx";
 import SpeakerButton from "../ui/SpeakerButton.jsx";
 import CONFIG from "../config.js";
 
+// "a" minúscula redondeada de los niños (ɑ): círculo + palo derecho, sin "sombrero".
+// Se dibuja con trazados (no con fuente) para que salga igual en todos los dispositivos.
+function drawA(c, cx, cy, r, fill) {
+  c.beginPath();
+  c.arc(cx - r * 0.08, cy, r * 0.82, 0, Math.PI * 2);
+  if (fill) {
+    c.fill();
+    c.fillRect(cx + r * 0.58, cy - r * 0.82, r * 0.3, r * 1.64);
+  } else {
+    c.stroke();
+    c.beginPath();
+    c.moveTo(cx + r * 0.73, cy - r * 0.82);
+    c.lineTo(cx + r * 0.73, cy + r * 0.82);
+    c.stroke();
+  }
+}
+
 export default function TraceLetter({ target, onDone }) {
   const canvasRef = useRef(null);
   const glyphRef = useRef(null); // celdas del dibujo objetivo
@@ -33,11 +50,15 @@ export default function TraceLetter({ target, onDone }) {
     off.height = S;
     const octx = off.getContext("2d");
     const fs = target.length === 1 ? 400 : 230;
-    octx.font = "900 " + fs + "px sans-serif";
     octx.textAlign = "center";
     octx.textBaseline = "middle";
     octx.fillStyle = "#000";
-    octx.fillText(target, S / 2, S / 2 + 10);
+    if (target === "a") {
+      drawA(octx, S / 2, S / 2 + 10, fs * 0.33, true);
+    } else {
+      octx.font = "900 " + fs + "px sans-serif";
+      octx.fillText(target, S / 2, S / 2 + 10);
+    }
     const data = octx.getImageData(0, 0, S, S).data;
     const needed = [];
     const cell = S / G;
@@ -66,13 +87,17 @@ export default function TraceLetter({ target, onDone }) {
 
     // plantilla punteada
     ctx.save();
-    ctx.font = "900 " + fs + "px sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.strokeStyle = "#c4b5fd";
     ctx.lineWidth = 4;
     ctx.setLineDash([14, 16]);
-    ctx.strokeText(target, S / 2, S / 2 + 10);
+    if (target === "a") {
+      drawA(ctx, S / 2, S / 2 + 10, fs * 0.33, false);
+    } else {
+      ctx.font = "900 " + fs + "px sans-serif";
+      ctx.strokeText(target, S / 2, S / 2 + 10);
+    }
     ctx.restore();
     setPct(0);
   }, [target]);
@@ -173,7 +198,8 @@ export default function TraceLetter({ target, onDone }) {
           style={{ width: Math.round(pct * 100) + "%" }}
         />
       </div>
-      <div className="flex gap-3">
+      <div className="flex gap-3 items-center">
+        <SpeakerButton onClick={() => speak(target)} />
         {!done && (
           <>
             <BigButton
