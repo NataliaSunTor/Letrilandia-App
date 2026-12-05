@@ -12,12 +12,15 @@ export default function ReadWord({ word, emoji, options, onDone }) {
       <span className="font-black text-purple-800 text-lg">
         Lee y toca el dibujo 🧐
       </span>
-      <BigButton
-        onClick={() => speak(word)}
-        className="px-8 py-4 bg-white shadow-lg border-4 border-yellow-300 text-5xl font-black text-purple-800 tracking-wider lowercase"
-      >
-        {word}
-      </BigButton>
+      <div className="flex items-center gap-3">
+        <BigButton
+          onClick={() => speak(word)}
+          className="px-8 py-4 bg-white shadow-lg border-4 border-yellow-300 text-5xl font-black text-purple-800 tracking-wider lowercase"
+        >
+          {word}
+        </BigButton>
+        <SpeakerButton onClick={() => speak(word)} />
+      </div>
       <div className="flex justify-center gap-3">
         {options.map((o) => (
           <BigButton
