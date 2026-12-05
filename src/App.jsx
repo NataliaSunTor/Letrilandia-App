@@ -2,68 +2,12 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 
 import { BLOCKS, VOWELS, VOWEL_WORDS, N_LEVELS, validateBlocks } from "./data/index.js";
+import { speak } from "./lib/speech.js";
+import { loadProgress, saveProgress } from "./lib/storage.js";
+import { buzz } from "./lib/feedback.js";
+import { shuffle, pick, distractors } from "./engine/options.js";
 
 if (import.meta.env.DEV) validateBlocks();
-
-// ---------- Audio ----------
-
-function speak(text, rate = 0.85) {
-  try {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "es-ES";
-    u.rate = rate;
-    const v = window.speechSynthesis
-      .getVoices()
-      .find((x) => x.lang && x.lang.toLowerCase().startsWith("es"));
-    if (v) u.voice = v;
-    window.speechSynthesis.speak(u);
-  } catch (e) {}
-}
-
-// ---------- Progreso persistente ----------
-
-const KEY = "letrilandia-gabi-v1";
-
-function loadProgress() {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw);
-  } catch (e) {}
-  return { completed: {}, stars: 0 };
-}
-
-function saveProgress(p) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(p));
-  } catch (e) {}
-}
-
-// ---------- Utilidades ----------
-
-function shuffle(a) {
-  const b = [...a];
-  for (let i = b.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [b[i], b[j]] = [b[j], b[i]];
-  }
-  return b;
-}
-
-function pick(arr, n) {
-  return shuffle(arr).slice(0, n);
-}
-
-function distractors(pool, correct, n) {
-  return shuffle(pool.filter((x) => x !== correct)).slice(0, n - 1);
-}
-
-function buzz() {
-  try {
-    if (navigator.vibrate) navigator.vibrate(100);
-  } catch (e) {}
-}
 
 // ---------- Componentes básicos ----------
 
