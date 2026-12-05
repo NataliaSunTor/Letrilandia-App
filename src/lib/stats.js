@@ -27,7 +27,7 @@ export function statsRecord(ok) {
     b[current.type] = t;
     all[current.blockId] = b;
     localStorage.setItem(key(activeProfile), JSON.stringify(all));
-  } catch (e) {}
+  } catch (e) { /* sin acceso a storage: se ignora */ }
 }
 
 export function getStats(pid) {
@@ -42,5 +42,5 @@ export function getStats(pid) {
 export function resetStats(pid) {
   try {
     localStorage.removeItem(key(pid || activeProfile));
-  } catch (e) {}
+  } catch (e) { /* sin acceso a storage: se ignora */ }
 }

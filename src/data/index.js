@@ -41,10 +41,10 @@ export function validateBlocks(blocks = BLOCKS) {
         // normaliza: minúsculas, sin acentos (á->a, í->i...) pero conservando la ñ
         const letters = String(text)
           .toLowerCase()
-          .replace(/ñ/g, "\u0001")
+          .replace(/ñ/g, "\u00B1")
           .normalize("NFD")
           .replace(/[\u0300-\u036f]/g, "")
-          .replace(/\u0001/g, "ñ")
+          .replace(/\u00B1/g, "ñ")
           .replace(/[^a-zñ]/g, "");
         for (let i = 0; i < letters.length; i++) {
           const ch = letters[i];
