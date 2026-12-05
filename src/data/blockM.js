@@ -7,6 +7,7 @@ export default {
   color: "from-fuchsia-300 to-purple-400",
   emoji: "⛰️",
   syllables: ["ma", "me", "mi", "mo", "mu"],
+  invSyl: ["am", "em", "im", "om", "um"],
   sylWords: [
     { w: "mapa", e: "🗺️", syl: "ma" },
     { w: "melón", e: "🍈", syl: "me" },

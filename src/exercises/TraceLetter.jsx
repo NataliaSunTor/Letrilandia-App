@@ -4,6 +4,7 @@ import { buzz } from "../lib/feedback.js";
 import { shuffle, pick, distractors } from "../engine/options.js";
 import BigButton from "../ui/BigButton.jsx";
 import SpeakerButton from "../ui/SpeakerButton.jsx";
+import CONFIG from "../config.js";
 
 export default function TraceLetter({ target, onDone }) {
   const canvasRef = useRef(null);
@@ -15,8 +16,8 @@ export default function TraceLetter({ target, onDone }) {
   const [done, setDone] = useState(false);
   const [, force] = useState(0);
 
-  const S = 600; // espacio de dibujo interno
-  const G = 40; // rejilla para medir cobertura
+  const S = CONFIG.trace.size; // espacio de dibujo interno
+  const G = CONFIG.trace.grid; // rejilla para medir cobertura
 
   const setup = useCallback(() => {
     const cv = canvasRef.current;
@@ -96,7 +97,7 @@ export default function TraceLetter({ target, onDone }) {
     const cover = coverRef.current;
     if (!cover) return;
     // contamos el grosor del trazo: celdas alrededor del punto
-    const half = 17; // la mitad del grosor del pincel
+    const half = CONFIG.trace.brushWidth / 2; // la mitad del grosor del pincel
     for (const [dx, dy] of [
       [0, 0],
       [half, half],
@@ -114,7 +115,7 @@ export default function TraceLetter({ target, onDone }) {
 
   const validate = () => {
     if (done) return;
-    if (pct >= 0.6) {
+    if (pct >= CONFIG.trace.coverageThreshold) {
       setDone(true);
       speak("¡Muy bien!");
     } else {
@@ -138,7 +139,7 @@ export default function TraceLetter({ target, onDone }) {
     const p = pos(e);
     const ctx = canvasRef.current.getContext("2d");
     ctx.strokeStyle = "#7c3aed";
-    ctx.lineWidth = 34;
+    ctx.lineWidth = CONFIG.trace.brushWidth;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.beginPath();

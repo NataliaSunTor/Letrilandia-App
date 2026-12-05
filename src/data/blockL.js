@@ -7,6 +7,7 @@ export default {
   color: "from-emerald-300 to-green-400",
   emoji: "🥛",
   syllables: ["la", "le", "li", "lo", "lu"],
+  invSyl: ["al", "el", "il", "ol", "ul"],
   sylWords: [
     { w: "lata", e: "🥫", syl: "la" },
     { w: "leche", e: "🥛", syl: "le" },

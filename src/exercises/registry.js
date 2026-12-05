@@ -10,9 +10,11 @@ import TraceLetter from "./TraceLetter.jsx";
 import ReadAloud from "./ReadAloud.jsx";
 
 // Registro: tipo de ejercicio -> componente
+// "listeninv" (sílabas inversas) reutiliza ListenPick: solo cambia el contenido
 export const EXERCISES = {
   intro: IntroCard,
   listen: ListenPick,
+  listeninv: ListenPick,
   read: ReadWord,
   firstsyl: FirstSyllable,
   firstvowel: FirstVowel,
