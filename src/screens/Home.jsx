@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import BigButton from "../ui/BigButton.jsx";
 import { BLOCKS, N_LEVELS } from "../data/index.js";
 
@@ -14,11 +14,13 @@ export default function Home({
   onSelectProfile,
   onCreateProfile,
 }) {
+  const [creating, setCreating] = useState(false);
+  const [newName, setNewName] = useState("");
   return (
     <div className="min-h-screen bg-gradient-to-b from-sky-100 to-purple-100 p-6">
       <div className="max-w-md mx-auto">
         <h1 className="text-center text-3xl font-black text-purple-800 mt-2">
-          Letrilandia de Gabi 🏰
+          Letrilandia 🏰
         </h1>
         <p className="text-center text-gray-500 font-bold mb-1">
           ¡{N_LEVELS} niveles por letra!
@@ -43,15 +45,39 @@ export default function Home({
               👤 {p.name}
             </BigButton>
           ))}
-          <BigButton
-            onClick={() => {
-              const name = window.prompt("Nombre del nuevo perfil:");
-              if (name && name.trim()) onCreateProfile(name.trim());
-            }}
-            className="px-3 py-1 text-sm bg-white shadow text-gray-600"
-          >
-            ➕
-          </BigButton>
+          {creating ? (
+            <form
+              className="flex items-center gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const n = newName.trim();
+                if (n) {
+                  onCreateProfile(n);
+                  setNewName("");
+                  setCreating(false);
+                }
+              }}
+            >
+              <input
+                value={newName}
+                onChange={(e) => setNewName(e.target.value)}
+                placeholder="Nombre"
+                autoFocus
+                maxLength={20}
+                className="w-28 px-3 py-1 text-sm rounded-2xl shadow font-extrabold text-purple-800 outline-none bg-white"
+              />
+              <BigButton className="px-3 py-1 text-sm bg-green-500 text-white shadow">
+                ✅
+              </BigButton>
+            </form>
+          ) : (
+            <BigButton
+              onClick={() => setCreating(true)}
+              className="px-3 py-1 text-sm bg-white shadow text-gray-600"
+            >
+              ➕
+            </BigButton>
+          )}
         </div>
 
         <div className="space-y-3">

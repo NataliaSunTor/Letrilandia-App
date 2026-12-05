@@ -3,7 +3,7 @@ import { loadProgress, saveProgress } from "../lib/storage.js";
 
 // Progreso del perfil activo (App remonta este hook al cambiar de perfil con key=)
 export default function useProgress(profile) {
-  const pid = profile?.id || "gabi";
+  const pid = profile?.id || "default";
   const [progress, setProgress] = useState(() => loadProgress(pid));
   useEffect(() => {
     saveProgress(pid, progress);
