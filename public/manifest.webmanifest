@@ -1,0 +1,21 @@
+{
+  "name": "Letrilandia de Gabi",
+  "short_name": "Letrilandia",
+  "description": "Aprende a leer con el método Letrilandia: oír, leer, escribir y leer en voz alta.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "/Letrilandia-App/",
+  "scope": "/Letrilandia-App/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ede9fe",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "/Letrilandia-App/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
