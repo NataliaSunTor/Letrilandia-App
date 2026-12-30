@@ -10,26 +10,21 @@ export default function Session({ block, level, profileName, onWin, onExit }) {
   const [exercises] = useState(() => makeExercises(block, level));
   const [exIdx, setExIdx] = useState(0);
   const [celebrate, setCelebrate] = useState(false);
-  const [round, setRound] = useState(0); // vuelta del nivel tras reinicio por fallos
-  const [restartMsg, setRestartMsg] = useState(false);
   const failsRef = useRef(0);
 
-  // Límite de fallos (#50): a los 3 fallos se vuelve al inicio del nivel.
-  // round cambia la key de los ejercicios para que se remonten limpios.
+  // Límite de fallos (#50): a los 3 fallos se SALE del nivel (decisión de Natalia).
+  // Se avisa por voz y se sale al mapa de niveles con onExit().
   useEffect(() => {
     setFailListener(() => {
       failsRef.current += 1;
       if (failsRef.current >= 3) {
         failsRef.current = 0;
-        setExIdx(0);
-        setRound((r) => r + 1);
-        setRestartMsg(true);
-        speak("¡Volvemos a empezar! Tú puedes 💪");
-        setTimeout(() => setRestartMsg(false), 2600);
+        speak("¡Salimos del nivel! Lo intentamos otra vez 💪");
+        setTimeout(() => onExit(), 1600);
       }
     });
     return () => setFailListener(null);
-  }, []);
+  }, [onExit]);
 
   // estadísticas (#12): registrar el ejercicio actual y los aciertos
   useEffect(() => {
@@ -94,15 +89,10 @@ export default function Session({ block, level, profileName, onWin, onExit }) {
           {(() => {
             const Ex = EXERCISES[ex.type];
             return Ex ? (
-              <Ex key={round + "-" + exIdx} block={block} {...ex} onDone={next} />
+              <Ex key={exIdx} block={block} {...ex} onDone={next} />
             ) : null;
           })()}
         </div>
-        {restartMsg && (
-          <p className="text-center text-sm font-black text-purple-700 mt-3">
-            3 fallos: volvemos a empezar el nivel 💪
-          </p>
-        )}
         <p className="text-center text-xs text-gray-400 font-bold mt-3">
           Ejercicio {exIdx + 1} de {exercises.length}
         </p>

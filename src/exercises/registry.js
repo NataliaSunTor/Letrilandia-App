@@ -1,5 +1,6 @@
 import IntroCard from "./IntroCard.jsx";
 import ListenPick from "./ListenPick.jsx";
+import ReadWord from "./ReadWord.jsx";
 import FirstSyllable from "./FirstSyllable.jsx";
 import FirstVowel from "./FirstVowel.jsx";
 import PickWord from "./PickWord.jsx";
@@ -10,11 +11,11 @@ import ReadAloud from "./ReadAloud.jsx";
 
 // Registro: tipo de ejercicio -> componente
 // "listeninv" (sílabas inversas) reutiliza ListenPick: solo cambia el contenido
-// Sin dibujos (#51): el tipo "read" (palabra -> pictograma) se eliminó del motor.
 export const EXERCISES = {
   intro: IntroCard,
   listen: ListenPick,
   listeninv: ListenPick,
+  read: ReadWord,
   firstsyl: FirstSyllable,
   firstvowel: FirstVowel,
   pickword: PickWord,
