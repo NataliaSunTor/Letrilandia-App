@@ -1,14 +1,35 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import BigButton from "../ui/BigButton.jsx";
 import { EXERCISES } from "../exercises/registry.js";
 import { makeExercises } from "../engine/blocks.js";
 import { speak } from "../lib/speech.js";
 import { statsBegin, statsRecord } from "../lib/stats.js";
+import { setFailListener } from "../lib/feedback.js";
 
 export default function Session({ block, level, profileName, onWin, onExit }) {
   const [exercises] = useState(() => makeExercises(block, level));
   const [exIdx, setExIdx] = useState(0);
   const [celebrate, setCelebrate] = useState(false);
+  const [round, setRound] = useState(0); // vuelta del nivel tras reinicio por fallos
+  const [restartMsg, setRestartMsg] = useState(false);
+  const failsRef = useRef(0);
+
+  // Límite de fallos (#50): a los 3 fallos se vuelve al inicio del nivel.
+  // round cambia la key de los ejercicios para que se remonten limpios.
+  useEffect(() => {
+    setFailListener(() => {
+      failsRef.current += 1;
+      if (failsRef.current >= 3) {
+        failsRef.current = 0;
+        setExIdx(0);
+        setRound((r) => r + 1);
+        setRestartMsg(true);
+        speak("¡Volvemos a empezar! Tú puedes 💪");
+        setTimeout(() => setRestartMsg(false), 2600);
+      }
+    });
+    return () => setFailListener(null);
+  }, []);
 
   // estadísticas (#12): registrar el ejercicio actual y los aciertos
   useEffect(() => {
@@ -72,9 +93,16 @@ export default function Session({ block, level, profileName, onWin, onExit }) {
         <div className="bg-white/70 backdrop-blur rounded-3xl shadow-xl p-6 flex items-center justify-center">
           {(() => {
             const Ex = EXERCISES[ex.type];
-            return Ex ? <Ex key={exIdx} block={block} {...ex} onDone={next} /> : null;
+            return Ex ? (
+              <Ex key={round + "-" + exIdx} block={block} {...ex} onDone={next} />
+            ) : null;
           })()}
         </div>
+        {restartMsg && (
+          <p className="text-center text-sm font-black text-purple-700 mt-3">
+            3 fallos: volvemos a empezar el nivel 💪
+          </p>
+        )}
         <p className="text-center text-xs text-gray-400 font-bold mt-3">
           Ejercicio {exIdx + 1} de {exercises.length}
         </p>
