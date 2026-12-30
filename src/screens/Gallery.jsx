@@ -3,6 +3,7 @@ import BigButton from "../ui/BigButton.jsx";
 import { BLOCKS } from "../data/index.js";
 import { speak } from "../lib/speech.js";
 
+// Galería de palabras SIN pictogramas (#51): solo texto, se oye al tocar
 export default function Gallery({ onBack }) {
   return (
     <div className="min-h-screen bg-gradient-to-b from-purple-100 to-pink-100 p-6">
@@ -14,7 +15,7 @@ export default function Gallery({ onBack }) {
           ⬅️ Volver
         </BigButton>
         <h2 className="text-2xl font-black text-purple-800 mb-4">
-          🖼️ Palabras con pictogramas
+          📖 Todas las palabras
         </h2>
         {BLOCKS.filter((b) => b.words).map((b) => (
           <div key={b.id} className="mb-6">
@@ -24,16 +25,15 @@ export default function Gallery({ onBack }) {
                 b.color
               }
             >
-              {b.emoji} Letra {b.letter}
+              Letra {b.letter}
             </div>
             <div className="grid grid-cols-3 gap-3 mt-2">
               {b.words.map((wd) => (
                 <BigButton
                   key={wd.w}
                   onClick={() => speak(wd.w)}
-                  className="bg-white shadow-md p-2 flex flex-col items-center"
+                  className="bg-white shadow-md p-3 flex items-center justify-center"
                 >
-                  <div className="text-4xl">{wd.e}</div>
                   <div className="font-black text-lg text-gray-800 lowercase">
                     {wd.w}
                   </div>

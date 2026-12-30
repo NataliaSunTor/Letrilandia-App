@@ -5,7 +5,7 @@ import { shuffle, pick, distractors } from "../engine/options.js";
 import BigButton from "../ui/BigButton.jsx";
 import SpeakerButton from "../ui/SpeakerButton.jsx";
 
-export default function FillBlank({ word, emoji, missing, options, onDone }) {
+export default function FillBlank({ word, missing, options, onDone }) {
   const [done, setDone] = useState(false);
   const correct = word[missing];
   useEffect(() => {
@@ -21,7 +21,6 @@ export default function FillBlank({ word, emoji, missing, options, onDone }) {
           ¿Qué letra falta? 🕳️
         </span>
       </div>
-      <div className="text-6xl">{emoji}</div>
       <div className="flex gap-1 items-center">
         {word.split("").map((l, i) => (
           <div

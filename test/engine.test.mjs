@@ -25,6 +25,16 @@ test("solo se usan sílabas que existen en alguna palabra (ÑI no existe)", () =
   }
 });
 
+test("sin dibujos (#51): ya no existe el ejercicio de pictogramas (read)", () => {
+  for (const b of BLOCKS) {
+    for (let lvl = 1; lvl <= N_LEVELS; lvl++) {
+      const exs = b.vowelsOnly ? makeVowelExercises(lvl) : makeExercises(b, lvl);
+      for (const ex of exs)
+        assert.notEqual(ex.type, "read", `${b.id} nivel ${lvl} usa pictogramas`);
+    }
+  }
+});
+
 test("el nivel 20 es largo y mezcla todos los tipos de ejercicio", () => {
   for (const b of BLOCKS) {
     const exs = b.vowelsOnly ? makeVowelExercises(20) : makeExercises(b, 20);
