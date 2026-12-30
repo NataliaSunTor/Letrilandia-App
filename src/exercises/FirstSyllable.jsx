@@ -5,7 +5,7 @@ import { shuffle, pick, distractors } from "../engine/options.js";
 import BigButton from "../ui/BigButton.jsx";
 import SpeakerButton from "../ui/SpeakerButton.jsx";
 
-export default function FirstSyllable({ word, emoji, syl, options, onDone }) {
+export default function FirstSyllable({ word, syl, options, onDone }) {
   const [done, setDone] = useState(false);
   useEffect(() => {
     speak(word);
@@ -15,7 +15,6 @@ export default function FirstSyllable({ word, emoji, syl, options, onDone }) {
       <span className="font-black text-purple-800 text-lg">
         ¿Con qué sílaba empieza? 👂
       </span>
-      <div className="text-7xl">{emoji}</div>
       <BigButton
         onClick={() => speak(word)}
         className="px-4 py-1 bg-white shadow text-gray-500 text-sm"
