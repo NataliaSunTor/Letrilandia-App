@@ -25,14 +25,22 @@ test("solo se usan sílabas que existen en alguna palabra (ÑI no existe)", () =
   }
 });
 
-test("sin dibujos (#51): ya no existe el ejercicio de pictogramas (read)", () => {
+test("sin dibujos (#51): solo 'read' (palabra→dibujo) mantiene pictogramas", () => {
+  let reads = 0;
   for (const b of BLOCKS) {
     for (let lvl = 1; lvl <= N_LEVELS; lvl++) {
       const exs = b.vowelsOnly ? makeVowelExercises(lvl) : makeExercises(b, lvl);
-      for (const ex of exs)
-        assert.notEqual(ex.type, "read", `${b.id} nivel ${lvl} usa pictogramas`);
+      for (const ex of exs) {
+        if (ex.type === "read") reads += 1;
+        if (ex.type === "pickword")
+          assert.ok(
+            ex.options.every((o) => /^[a-záéíóúñ]+$/i.test(o)),
+            `${b.id} nivel ${lvl}: pickword con opciones que no son palabras`
+          );
+      }
     }
   }
+  assert.ok(reads > 0, "debe existir el ejercicio read de palabra -> dibujo");
 });
 
 test("el nivel 20 es largo y mezcla todos los tipos de ejercicio", () => {
