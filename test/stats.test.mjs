@@ -21,9 +21,9 @@ test("se registran aciertos y fallos del perfil activo", () => {
 
 test("las estadísticas son independientes por perfil", () => {
   stats.setStatsProfile("luis");
-  stats.statsBegin("l", "trace");
+  stats.statsBegin("l", "listen");
   stats.statsRecord(false);
-  assert.deepEqual(stats.getStats("luis").l.trace, { ok: 0, fail: 1 });
+  assert.deepEqual(stats.getStats("luis").l.listen, { ok: 0, fail: 1 });
   assert.deepEqual(stats.getStats("ana").l, undefined);
 });
 
