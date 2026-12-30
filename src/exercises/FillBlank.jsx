@@ -62,5 +62,3 @@ export default function FillBlank({ word, missing, options, onDone }) {
     </div>
   );
 }
-
-// Trazar letra o sílaba con el dedo

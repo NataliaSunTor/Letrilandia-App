@@ -6,12 +6,12 @@ import { shuffle, pick, distractors } from "./options.js";
 // los datos del bloque (ctx) y las funciones puras de options.js.
 //
 // 20 niveles en 4 franjas:
-//  1-5   letra del bloque y sílabas (leer, escribir, decir, reconocer)
+//  1-5   letra del bloque y sílabas (leer, decir, reconocer)
 //  6-10  + palabras de 2 sílabas con la letra del bloque
 //  11-15 + palabras de 2-3 sílabas con todas las letras aprendidas
 //  16-18 + frases cortas (leer en voz alta)
 //  19    + frases largas (leer en voz alta)
-//  20    nivel final largo: la gran frase + mezcla de todos los ejercicios hechos
+//  20    nivel final largo: la gran frase + mezcla de los ejercicios restantes
 
 function nSyllables(w) {
   const m = w.toLowerCase().match(/[aeiouáéíóúü]+/g);
@@ -101,39 +101,33 @@ function readAloudWord(wd) {
   return { type: "readaloud", target: wd.w, kind: "word", emoji: wd.e };
 }
 
-function buildWord(wd) {
-  return { type: "build", word: wd.w, emoji: wd.e };
-}
-
 function readAloudSentence(sn) {
   return { type: "readaloud", target: sn.text, kind: "sentence", emoji: sn.emoji };
 }
 
 // ---------- LEVEL_PLAN: 20 recetas, una por nivel ----------
-// El orden de las llamadas a pick/shuffle dentro de cada receta es el mismo
-// que el del generador anterior (if/else), para no cambiar el comportamiento.
+// Cada receta devuelve solo las actividades activas de la app.
 
 export const LEVEL_PLAN = [
-  // 1: intro + trazar la letra
-  (ctx) => [{ type: "intro" }, { type: "trace", target: ctx.letter }],
-  // 2: escuchar sílabas + trazar la letra
-  (ctx) => [...listenSyl(ctx, 2, 2), { type: "trace", target: ctx.letter }],
+  // 1: presentación de la letra
+  () => [{ type: "intro" }],
+  // 2: escuchar sílabas
+  (ctx) => listenSyl(ctx, 2, 2),
   // 3: escuchar sílabas + leer la letra en voz alta
   (ctx) => [
     ...listenSyl(ctx, 3, 3),
     { type: "readaloud", target: ctx.letter, kind: "letter" },
   ],
-  // 4: escuchar todas las sílabas + trazar y leer una sílaba
+  // 4: escuchar todas las sílabas + leer una sílaba
   (ctx) => {
     const listens = listenSyl(ctx, 3, 0);
     const s = pick(ctx.syl, 1)[0];
     return [
       ...listens,
-      { type: "trace", target: s },
       { type: "readaloud", target: s, kind: "syl" },
     ];
   },
-  // 5: sílaba inicial de palabras + leer sílaba + construir palabra
+  // 5: sílaba inicial de palabras + leer sílaba
   (ctx) => {
     const firstsyls = pick(ctx.sylWords, 2).map((wd) => ({
       type: "firstsyl",
@@ -143,14 +137,12 @@ export const LEVEL_PLAN = [
       options: shuffle([wd.syl, ...distractors(ctx.syl, wd.syl, 2)]),
     }));
     const s = pick(ctx.syl, 1)[0];
-    const b = pick(ctx.pool2, 1)[0];
     return [
       ...firstsyls,
       { type: "readaloud", target: s, kind: "syl" },
-      buildWord(b),
     ];
   },
-  // 6: leer palabra -> pictograma + leer palabra en voz alta + construir
+  // 6: leer palabra -> pictograma + leer palabra en voz alta
   (ctx) => {
     const reads = pick(ctx.pool2, 2).map((wd) => {
       const other = pick(
@@ -170,29 +162,22 @@ export const LEVEL_PLAN = [
       kind: "word",
       emoji: pick(ctx.pool2, 1)[0].e,
     };
-    const b = pick(ctx.pool2, 1)[0];
-    return [...reads, readaloud, buildWord(b)];
+    return [...reads, readaloud];
   },
-  // 7: leer palabra -> pictograma (2 distractores) + 2 en voz alta + construir
+  // 7: leer palabra -> pictograma + 2 en voz alta
   (ctx) => {
     const reads = pick(ctx.pool2, 2).map((wd) => readWordPict(ctx, wd, 2));
     const readalouds = pick(ctx.pool2, 2).map(readAloudWord);
-    const b = pick(ctx.pool2, 1)[0];
-    return [...reads, ...readalouds, buildWord(b)];
+    return [...reads, ...readalouds];
   },
-  // 8: sílaba inversa + oír palabra -> texto + 2 en voz alta + construir
+  // 8: sílaba inversa + oír palabra -> texto + 2 en voz alta
   (ctx) => {
     const picks = pick(ctx.pool2, 2).map((wd) => pickWordText(ctx, wd, 2));
     const readalouds = pick(ctx.pool2, 2).map(readAloudWord);
-    const b = pick(ctx.pool2, 1)[0];
-    return [...listenInvSyl(ctx, 1), ...picks, ...readalouds, buildWord(b)];
+    return [...listenInvSyl(ctx, 1), ...picks, ...readalouds];
   },
-  // 9: trazar la letra + 2 construir + 2 en voz alta
-  (ctx) => [
-    { type: "trace", target: ctx.letter },
-    ...pick(ctx.pool2, 2).map(buildWord),
-    ...pick(ctx.pool2, 2).map(readAloudWord),
-  ],
+  // 9: 2 palabras en voz alta
+  (ctx) => pick(ctx.pool2, 2).map(readAloudWord),
   // 10: repaso de la franja 1-10
   (ctx) => {
     const repaso = listenSylRepaso(ctx);
@@ -205,20 +190,26 @@ export const LEVEL_PLAN = [
       options: shuffle(ctx.syl),
     };
     const wd = pick(ctx.pool2, 1)[0];
-    return [repaso, ...listenInvSyl(ctx, 1), firstsyl, readWordPict(ctx, wd, 2), readAloudWord(wd), buildWord(wd)];
+    return [
+      repaso,
+      ...listenInvSyl(ctx, 1),
+      firstsyl,
+      readWordPict(ctx, wd, 2),
+      readAloudWord(wd),
+    ];
   },
-  // 11: palabras 2-3 sílabas -> pictograma + en voz alta + construir
+  // 11: palabras 2-3 sílabas -> pictograma + en voz alta
   (ctx) => {
     const reads = pick(ctx.pool3, 2).map((wd) => readWordPict(ctx, wd, 3));
     const lw = pick(ctx.pool3, 1)[0];
-    return [...reads, readAloudWord(lw), buildWord(lw)];
+    return [...reads, readAloudWord(lw)];
   },
   // 12: oír palabra 2-3 sílabas -> texto + 2 en voz alta
   (ctx) => [
     ...pick(ctx.pool3, 2).map((wd) => pickWordText(ctx, wd, 3)),
     ...pick(ctx.pool3, 2).map(readAloudWord),
   ],
-  // 13: letra que falta en la palabra + en voz alta + construir
+  // 13: letra que falta en la palabra + en voz alta
   (ctx) => {
     const fills = [];
     pick(ctx.words, 3).forEach((wd) => {
@@ -233,15 +224,10 @@ export const LEVEL_PLAN = [
         });
     });
     const lw = pick(ctx.pool3, 1)[0];
-    return [...fills, readAloudWord(lw), buildWord(lw)];
+    return [...fills, readAloudWord(lw)];
   },
-  // 14: trazar sílaba + 2 construir + en voz alta
-  (ctx) => {
-    const trace = { type: "trace", target: pick(ctx.syl, 1)[0] };
-    const builds = pick(ctx.pool3, 2).map(buildWord);
-    const lw = pick(ctx.pool3, 1)[0];
-    return [trace, ...builds, readAloudWord(lw)];
-  },
+  // 14: una palabra en voz alta
+  (ctx) => [readAloudWord(pick(ctx.pool3, 1)[0])],
   // 15: repaso de la franja 11-15 + sílaba inversa en voz alta
   (ctx) => {
     const repaso = listenSylRepaso(ctx);
@@ -249,7 +235,7 @@ export const LEVEL_PLAN = [
     const invEx = ctx.inv.length
       ? [{ type: "readaloud", target: pick(ctx.inv, 1)[0], kind: "syl" }]
       : [];
-    return [repaso, ...invEx, pickWordText(ctx, wd, 2), readAloudWord(wd), buildWord(wd)];
+    return [repaso, ...invEx, pickWordText(ctx, wd, 2), readAloudWord(wd)];
   },
   // 16: 2 frases cortas en voz alta + repaso de sílaba
   (ctx) => {
@@ -267,21 +253,20 @@ export const LEVEL_PLAN = [
   },
   // 17: 3 frases cortas en voz alta
   (ctx) => pick(ctx.sentences.short, 3).map(readAloudSentence),
-  // 18: frase corta en voz alta + oír palabra -> texto + construir
+  // 18: frase corta en voz alta + oír palabra -> texto
   (ctx) => {
     const sn = pick(ctx.sentences.short, 1)[0];
     const wd = pick(ctx.pool3, 1)[0];
-    return [readAloudSentence(sn), pickWordText(ctx, wd, 2), buildWord(wd)];
+    return [readAloudSentence(sn), pickWordText(ctx, wd, 2)];
   },
   // 19: 2 frases largas en voz alta
   (ctx) => pick(ctx.sentences.long, 2).map(readAloudSentence),
-  // 20: ¡nivel final largo! La gran frase + mezcla de todos los ejercicios hechos
+  // 20: ¡nivel final largo! La gran frase + mezcla de los ejercicios restantes
   (ctx) => {
     const gran = readAloudSentence(ctx.sentences.long[ctx.sentences.long.length - 1]);
     const wd = pick(ctx.pool3, 1)[0];
     const sw = pick(ctx.sylWords, 1)[0];
     return [
-      { type: "trace", target: ctx.letter },
       ...listenSyl(ctx, 1, 2),
       readWordPict(ctx, wd, 2),
       pickWordText(ctx, wd, 2),
@@ -292,7 +277,6 @@ export const LEVEL_PLAN = [
         syl: sw.syl,
         options: shuffle(ctx.syl),
       },
-      buildWord(wd),
       readAloudWord(wd),
       gran,
     ];
@@ -358,9 +342,9 @@ const VOWEL_WORDS_MID = [
 
 export const VOWEL_LEVEL_PLAN = [
   // 1
-  () => [{ type: "intro" }, { type: "trace", target: "a" }],
+  () => [{ type: "intro" }],
   // 2
-  () => [...pick(VOWELS, 2).map((v) => listenVowel(v, 2)), { type: "trace", target: "e" }],
+  () => pick(VOWELS, 2).map((v) => listenVowel(v, 2)),
   // 3
   () => [
     ...pick(VOWELS, 2).map((v) => listenVowel(v, 3)),
@@ -369,7 +353,6 @@ export const VOWEL_LEVEL_PLAN = [
   // 4
   () => [
     ...pick(VOWELS, 3).map((v) => listenVowel(v, 0)),
-    { type: "trace", target: "o" },
     { type: "readaloud", target: "u", kind: "letter" },
   ],
   // 5
@@ -409,9 +392,8 @@ export const VOWEL_LEVEL_PLAN = [
     { type: "readaloud", target: "a e i o", kind: "sentence", emoji: "👄" },
     { type: "readaloud", target: "e i o u", kind: "sentence", emoji: "👄" },
   ],
-  // 20: mezcla final de vocales (trazar, oír, palabra, gran frase...)
+  // 20: mezcla final de vocales (oír, palabra, gran frase...)
   () => [
-    { type: "trace", target: "a" },
     ...pick(VOWELS, 2).map((v) => listenVowel(v, 2)),
     ...pick(VOWEL_WORDS, 1).map((wd) => ({
       type: "firstvowel",

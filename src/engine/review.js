@@ -14,7 +14,7 @@ export function makeReviewBlock(blocks, getDone) {
   };
   return {
     id: "repaso",
-    letter: "a", // letra neutra siempre conocida para trazar/leer en voz alta
+    letter: "a", // letra neutra siempre conocida para los ejercicios de repaso
     short: "Repaso",
     character: "Repaso global 🎲",
     color: "from-cyan-300 to-sky-400",
