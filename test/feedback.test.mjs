@@ -32,16 +32,16 @@ test("buzz avisa al listener de fallos y registra el fallo en stats", () => {
     calls += 1;
   });
   stats.setStatsProfile("ana");
-  stats.statsBegin("p", "build");
+  stats.statsBegin("p", "read");
   feedback.buzz();
   feedback.buzz();
   assert.equal(calls, 2);
-  assert.deepEqual(stats.getStats("ana").p.build, { ok: 0, fail: 2 });
+  assert.deepEqual(stats.getStats("ana").p.read, { ok: 0, fail: 2 });
 });
 
 test("sin listener, buzz solo registra el fallo", () => {
   feedback.setFailListener(null);
-  stats.statsBegin("p", "build");
+  stats.statsBegin("p", "read");
   feedback.buzz();
-  assert.deepEqual(stats.getStats("ana").p.build, { ok: 0, fail: 3 });
+  assert.deepEqual(stats.getStats("ana").p.read, { ok: 0, fail: 3 });
 });

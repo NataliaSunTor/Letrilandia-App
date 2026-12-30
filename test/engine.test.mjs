@@ -43,13 +43,28 @@ test("sin dibujos (#51): solo 'read' (palabra→dibujo) mantiene pictogramas", (
   assert.ok(reads > 0, "debe existir el ejercicio read de palabra -> dibujo");
 });
 
-test("el nivel 20 es largo y mezcla todos los tipos de ejercicio", () => {
+test("sin actividades de dibujar ni escribir (#58)", () => {
+  for (const b of BLOCKS) {
+    for (let lvl = 1; lvl <= N_LEVELS; lvl++) {
+      const exs = b.vowelsOnly ? makeVowelExercises(lvl) : makeExercises(b, lvl);
+      for (const ex of exs) {
+        assert.ok(
+          ex.type !== "trace" && ex.type !== "build",
+          `${b.id} nivel ${lvl}: actividad retirada ${ex.type}`
+        );
+      }
+    }
+  }
+});
+
+test("el nivel 20 es largo y mezcla los ejercicios restantes", () => {
   for (const b of BLOCKS) {
     const exs = b.vowelsOnly ? makeVowelExercises(20) : makeExercises(b, 20);
     assert.ok(exs.length >= 5, `${b.id}: nivel 20 solo tiene ${exs.length} ejercicios`);
     const tipos = new Set(exs.map((e) => e.type));
     assert.ok(tipos.has("readaloud"), `${b.id}: el nivel 20 debe incluir leer en voz alta`);
-    assert.ok(tipos.size >= 4, `${b.id}: el 20 mezcla pocos tipos (${[...tipos].join(",")})`);
+    const minTipos = b.vowelsOnly ? 3 : 4;
+    assert.ok(tipos.size >= minTipos, `${b.id}: el 20 mezcla pocos tipos (${[...tipos].join(",")})`);
   }
 });
 

@@ -1,7 +1,7 @@
 # Letrilandia-App
 App basada en el formato de aprendizaje de Letrilandia para niños de 5-6 años 🏰
 
-App interactiva para aprender a leer con el método **Letrilandia** (el país de las letras): oír, leer, escribir y leer en voz alta, poco a poco.
+App interactiva para aprender a leer con el método **Letrilandia** (el país de las letras): oír, leer y practicar la lectura en voz alta, poco a poco.
 
 ## Roadmap por fases
 
@@ -36,8 +36,8 @@ Cada bloque: **20 niveles** en camino estilo Candy Crush (de arriba abajo; la me
 - **PWA** 📱: manifest + service worker; instalable en la tablet desde el navegador. La app se llama solo **Letrilandia** (sin "de Gabi"): cada niño pone su nombre al entrar. El service worker usa caché v2 y páginas "network-first": si el enlace parece viejo, es caché del navegador (recarga forzada o ventana privada).
 - **🔊 Oír todo**: todos los enunciados tienen botón para escucharlos y repetir cuantas veces se quiera.
 - **📢 Leer en voz alta**: la palabra/frase **nunca se oye**; se lee en la pantalla y el móvil valida **palabra por palabra** (cada palabra dicha bien se marca en verde).
-- **✍️ Trazar**: la "a" minúscula se dibuja redondeada (ɑ, círculo + palo), no con "sombrero".
-- **🏁 Nivel 20**: nivel final largo que mezcla todos los tipos de ejercicio y acaba con la gran frase.
+- **🚫 Sin actividades de dibujar ni escribir** (#58): se han eliminado `trace` («Dibuja con el dedo») y `build` («Escribe la palabra») de todos los niveles.
+- **🏁 Nivel 20**: nivel final largo que mezcla los ejercicios restantes y acaba con la gran frase.
 - **🚫 Sin dibujos** (#51): los ejercicios no muestran pictogramas, **excepto** "leer la palabra → tocar el dibujo" (`read`), que sí los mantiene. El resto se oye y se lee, no se adivina por la imagen.
 - **🔁 Límite de 3 fallos por nivel** (#50): se muestran **3 corazones** que desaparecen con cada fallo y un contador `Fallos: 0/3`. Al tercer fallo aparece el mensaje visible **«Han habido 3 fallos»**, se avisa por voz y, unos segundos después, **se sale del nivel** (vuelve al mapa de niveles).
 
