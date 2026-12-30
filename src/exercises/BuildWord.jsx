@@ -5,7 +5,7 @@ import { shuffle, pick, distractors } from "../engine/options.js";
 import BigButton from "../ui/BigButton.jsx";
 import SpeakerButton from "../ui/SpeakerButton.jsx";
 
-export default function BuildWord({ word, emoji, onDone }) {
+export default function BuildWord({ word, onDone }) {
   const [built, setBuilt] = useState([]);
   const [wrong, setWrong] = useState(null);
   const letters = word.split("");
@@ -40,10 +40,7 @@ export default function BuildWord({ word, emoji, onDone }) {
       <span className="font-black text-purple-800 text-lg">
         ¡Escribe la palabra! ✍️
       </span>
-      <div className="flex items-center gap-3">
-        <SpeakerButton onClick={() => speak(word)} />
-        <div className="text-6xl">{emoji}</div>
-      </div>
+      <SpeakerButton onClick={() => speak(word)} />
       <div className="flex gap-2">
         {letters.map((l, i) => (
           <div

@@ -71,19 +71,8 @@ function listenInvSyl(ctx, n) {
   }));
 }
 
-function readWordPict(ctx, wd, nOthers) {
-  const others = pick(
-    ctx.words.filter((x) => x.w !== wd.w),
-    nOthers
-  ).map((x) => x.e);
-  return {
-    type: "read",
-    word: wd.w,
-    emoji: wd.e,
-    options: shuffle([wd.e, ...others]),
-  };
-}
-
+// Sin dibujos (#51): ya no existe el ejercicio "leer palabra -> pictograma".
+// Se sustituye por "oír la palabra -> tocar la palabra escrita" (pickWordText).
 function pickWordText(ctx, wd, nOthers) {
   const others = pick(
     ctx.words.filter((x) => x.w !== wd.w),
@@ -150,20 +139,9 @@ export const LEVEL_PLAN = [
       buildWord(b),
     ];
   },
-  // 6: leer palabra -> pictograma + leer palabra en voz alta + construir
+  // 6: oír palabra -> texto + leer palabra en voz alta + construir
   (ctx) => {
-    const reads = pick(ctx.pool2, 2).map((wd) => {
-      const other = pick(
-        ctx.words.filter((x) => x.w !== wd.w),
-        1
-      )[0];
-      return {
-        type: "read",
-        word: wd.w,
-        emoji: wd.e,
-        options: shuffle([wd.e, other.e]),
-      };
-    });
+    const reads = pick(ctx.pool2, 2).map((wd) => pickWordText(ctx, wd, 1));
     const readaloud = {
       type: "readaloud",
       target: pick(ctx.pool2, 1)[0].w,
@@ -173,9 +151,9 @@ export const LEVEL_PLAN = [
     const b = pick(ctx.pool2, 1)[0];
     return [...reads, readaloud, buildWord(b)];
   },
-  // 7: leer palabra -> pictograma (2 distractores) + 2 en voz alta + construir
+  // 7: oír palabra -> texto (2 distractores) + 2 en voz alta + construir
   (ctx) => {
-    const reads = pick(ctx.pool2, 2).map((wd) => readWordPict(ctx, wd, 2));
+    const reads = pick(ctx.pool2, 2).map((wd) => pickWordText(ctx, wd, 2));
     const readalouds = pick(ctx.pool2, 2).map(readAloudWord);
     const b = pick(ctx.pool2, 1)[0];
     return [...reads, ...readalouds, buildWord(b)];
@@ -205,11 +183,11 @@ export const LEVEL_PLAN = [
       options: shuffle(ctx.syl),
     };
     const wd = pick(ctx.pool2, 1)[0];
-    return [repaso, ...listenInvSyl(ctx, 1), firstsyl, readWordPict(ctx, wd, 2), readAloudWord(wd), buildWord(wd)];
+    return [repaso, ...listenInvSyl(ctx, 1), firstsyl, pickWordText(ctx, wd, 2), readAloudWord(wd), buildWord(wd)];
   },
-  // 11: palabras 2-3 sílabas -> pictograma + en voz alta + construir
+  // 11: palabras 2-3 sílabas: oír -> texto + en voz alta + construir
   (ctx) => {
-    const reads = pick(ctx.pool3, 2).map((wd) => readWordPict(ctx, wd, 3));
+    const reads = pick(ctx.pool3, 2).map((wd) => pickWordText(ctx, wd, 3));
     const lw = pick(ctx.pool3, 1)[0];
     return [...reads, readAloudWord(lw), buildWord(lw)];
   },
@@ -283,7 +261,7 @@ export const LEVEL_PLAN = [
     return [
       { type: "trace", target: ctx.letter },
       ...listenSyl(ctx, 1, 2),
-      readWordPict(ctx, wd, 2),
+      ...listenInvSyl(ctx, 1),
       pickWordText(ctx, wd, 2),
       {
         type: "firstsyl",

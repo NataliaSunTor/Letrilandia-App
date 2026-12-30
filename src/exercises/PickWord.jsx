@@ -5,7 +5,7 @@ import { shuffle, pick, distractors } from "../engine/options.js";
 import BigButton from "../ui/BigButton.jsx";
 import SpeakerButton from "../ui/SpeakerButton.jsx";
 
-export default function PickWord({ word, emoji, options, onDone }) {
+export default function PickWord({ word, options, onDone }) {
   const [done, setDone] = useState(false);
   useEffect(() => {
     speak(word);
@@ -18,7 +18,6 @@ export default function PickWord({ word, emoji, options, onDone }) {
           Escucha y toca la palabra 👂
         </span>
       </div>
-      <div className="text-7xl">{emoji}</div>
       <div className="flex flex-col gap-3 w-full max-w-xs">
         {options.map((o) => (
           <BigButton
