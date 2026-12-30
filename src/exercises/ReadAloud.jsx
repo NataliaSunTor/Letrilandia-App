@@ -16,7 +16,7 @@ function normalizeSpeech(s) {
 // Leer en voz alta SIN escuchar la palabra/frase: el niño lee y el móvil
 // verifica palabra por palabra (más sencillo para los peques): cada palabra
 // que dice bien se marca en verde y ya no se pierde aunque haya fallos.
-export default function ReadAloud({ target, kind, emoji, onDone }) {
+export default function ReadAloud({ target, kind, onDone }) {
   const words = normalizeSpeech(target).split(" ").filter(Boolean);
   const [matched, setMatched] = useState(() => new Set());
   const [listening, setListening] = useState(false);
@@ -127,7 +127,6 @@ export default function ReadAloud({ target, kind, emoji, onDone }) {
       <span className="font-black text-purple-800 text-lg text-center">
         📢 ¡Lee en voz alta{kind === "sentence" ? " esta frase" : ""}! (sin oírla)
       </span>
-      {emoji && <div className="text-5xl">{emoji}</div>}
       <div
         className={
           "px-5 py-3 bg-white shadow-lg border-4 rounded-2xl font-black text-purple-800 lowercase text-center " +
