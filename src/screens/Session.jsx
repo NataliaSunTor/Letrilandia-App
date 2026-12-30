@@ -4,27 +4,43 @@ import { EXERCISES } from "../exercises/registry.js";
 import { makeExercises } from "../engine/blocks.js";
 import { speak } from "../lib/speech.js";
 import { statsBegin, statsRecord } from "../lib/stats.js";
-import { setFailListener } from "../lib/feedback.js";
+import {
+  setFailListener,
+  MAX_FAILS,
+  FAIL_MESSAGE,
+  nextFailCount,
+  remainingHearts,
+} from "../lib/feedback.js";
 
 export default function Session({ block, level, profileName, onWin, onExit }) {
   const [exercises] = useState(() => makeExercises(block, level));
   const [exIdx, setExIdx] = useState(0);
   const [celebrate, setCelebrate] = useState(false);
+  const [fails, setFails] = useState(0);
+  const [levelFailed, setLevelFailed] = useState(false);
   const failsRef = useRef(0);
 
-  // Límite de fallos (#50): a los 3 fallos se SALE del nivel (decisión de Natalia).
-  // Se avisa por voz y se sale al mapa de niveles con onExit().
+  // Límite de fallos (#50): cada fallo desaparece un corazón y al tercero se sale del nivel.
   useEffect(() => {
     setFailListener(() => {
-      failsRef.current += 1;
-      if (failsRef.current >= 3) {
-        failsRef.current = 0;
-        speak("¡Salimos del nivel! Lo intentamos otra vez 💪");
-        setTimeout(() => onExit(), 1600);
+      if (failsRef.current >= MAX_FAILS) return;
+      const nextFails = nextFailCount(failsRef.current);
+      failsRef.current = nextFails;
+      setFails(nextFails);
+      if (nextFails === MAX_FAILS) {
+        setLevelFailed(true);
+        speak(`¡${FAIL_MESSAGE}! Salimos del nivel. Lo intentamos otra vez 💪`);
       }
     });
     return () => setFailListener(null);
-  }, [onExit]);
+  }, []);
+
+  // Dejar ver el mensaje y los tres corazones perdidos antes de volver al mapa.
+  useEffect(() => {
+    if (!levelFailed) return undefined;
+    const timer = setTimeout(() => onExit(), 3000);
+    return () => clearTimeout(timer);
+  }, [levelFailed, onExit]);
 
   // estadísticas (#12): registrar el ejercicio actual y los aciertos
   useEffect(() => {
@@ -43,7 +59,9 @@ export default function Session({ block, level, profileName, onWin, onExit }) {
     }
   }, [exIdx, exercises.length]);
 
-  if (celebrate) {
+  const hearts = remainingHearts(fails);
+
+  if (celebrate && !levelFailed) {
     return (
       <div className="min-h-screen bg-gradient-to-b from-green-100 to-emerald-200 flex flex-col items-center justify-center p-6 gap-4">
         <div className="text-8xl">🎉</div>
@@ -79,23 +97,72 @@ export default function Session({ block, level, profileName, onWin, onExit }) {
             Nivel {level} · {block.emoji}
           </span>
         </div>
-        <div className="w-full h-3 bg-white/60 rounded-full overflow-hidden mb-6">
+
+        <div
+          className="flex items-center justify-center gap-3 mb-4"
+          role="status"
+          aria-live="polite"
+        >
+          <span className="text-sm font-black text-purple-700">
+            Fallos: {fails}/{MAX_FAILS}
+          </span>
+          <span
+            className="flex gap-1"
+            role="img"
+            aria-label={`${hearts} corazones restantes`}
+          >
+            {Array.from({ length: MAX_FAILS }, (_, i) => (
+              <span
+                key={i}
+                aria-hidden="true"
+                className={`text-3xl transition-all duration-300 ${
+                  i < hearts
+                    ? "opacity-100 scale-100"
+                    : "opacity-0 scale-50"
+                }`}
+              >
+                ❤️
+              </span>
+            ))}
+          </span>
+        </div>
+
+        {levelFailed ? (
           <div
-            className="h-full bg-purple-500 transition-all"
-            style={{ width: `${(exIdx / exercises.length) * 100}%` }}
-          />
-        </div>
-        <div className="bg-white/70 backdrop-blur rounded-3xl shadow-xl p-6 flex items-center justify-center">
-          {(() => {
-            const Ex = EXERCISES[ex.type];
-            return Ex ? (
-              <Ex key={exIdx} block={block} {...ex} onDone={next} />
-            ) : null;
-          })()}
-        </div>
-        <p className="text-center text-xs text-gray-400 font-bold mt-3">
-          Ejercicio {exIdx + 1} de {exercises.length}
-        </p>
+            className="bg-white/90 rounded-3xl shadow-xl p-8 flex flex-col items-center justify-center gap-4 text-center"
+            role="alert"
+          >
+            <div className="text-7xl" aria-hidden="true">
+              💔
+            </div>
+            <h2 className="text-3xl font-black text-red-700">
+              ¡{FAIL_MESSAGE}!
+            </h2>
+            <p className="text-xl font-bold text-gray-700">
+              Salimos del nivel. Lo intentamos otra vez 💪
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="w-full h-3 bg-white/60 rounded-full overflow-hidden mb-6">
+              <div
+                className="h-full bg-purple-500 transition-all"
+                style={{ width: `${(exIdx / exercises.length) * 100}%` }}
+              />
+            </div>
+            <div className="bg-white/70 backdrop-blur rounded-3xl shadow-xl p-6 flex items-center justify-center">
+              {(() => {
+                const Ex = EXERCISES[ex.type];
+                return Ex ? (
+                  <Ex key={exIdx} block={block} {...ex} onDone={next} />
+                ) : null;
+              })()}
+            </div>
+            <p className="text-center text-xs text-gray-400 font-bold mt-3">
+              Ejercicio {exIdx + 1} de {exercises.length}
+            </p>
+          </>
+        )}
       </div>
     </div>
   );
