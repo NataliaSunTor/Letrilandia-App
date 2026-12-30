@@ -39,7 +39,7 @@ Cada bloque: **20 niveles** en camino estilo Candy Crush (de arriba abajo; la me
 - **✍️ Trazar**: la "a" minúscula se dibuja redondeada (ɑ, círculo + palo), no con "sombrero".
 - **🏁 Nivel 20**: nivel final largo que mezcla todos los tipos de ejercicio y acaba con la gran frase.
 - **🚫 Sin dibujos** (#51): los ejercicios no muestran pictogramas, **excepto** "leer la palabra → tocar el dibujo" (`read`), que sí los mantiene. El resto se oye y se lee, no se adivina por la imagen.
-- **🔁 Límite de 3 fallos por nivel** (#50): al tercer fallo **se sale del nivel** (vuelve al mapa de niveles) con un aviso por voz.
+- **🔁 Límite de 3 fallos por nivel** (#50): se muestran **3 corazones** que desaparecen con cada fallo y un contador `Fallos: 0/3`. Al tercer fallo aparece el mensaje visible **«Han habido 3 fallos»**, se avisa por voz y, unos segundos después, **se sale del nivel** (vuelve al mapa de niveles).
 
 ## Cómo añadir una letra nueva
 
